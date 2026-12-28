@@ -598,26 +598,15 @@ ${urls.map(u => `  <url><loc>${SITE}/${u.replace(/&/g, "&amp;")}</loc><lastmod>$
 
 /* ---------- 把手写页（详情 / 凡例 / 404）的头部导航刷成同一套 ---------- */
 function patchHandNav(){
-  const map = { "detail.html": "", "about.html": "about", "404.html": "" };
+  const map = { "detail.html": "", "about.html": "about", "404.html": null };
   Object.keys(map).forEach(f => {
     const file = path.join(ROOT, f);
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, "utf8");
     const active = map[f];
-    const onHome = (active === "" || active === "home") ? ' class="on" aria-current="page"' : "";
-    const onRead = active === "reading" ? ' class="on" aria-current="page"' : "";
-    const onPlan = active === "plan" ? ' class="on" aria-current="page"' : "";
-    const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
-    const nav = `<nav class="mainnav" aria-label="站点导航">
-    <a href="./index.html"${onHome}><span class="lg">首页</span><span class="sm">首页</span></a>
-${navMenus("./", active)}
-    <a href="./reading.html"${onRead}><span class="lg">在读</span><span class="sm">在读</span></a>
-    <a href="./recommend.html"${onPlan}><span class="lg">推荐</span><span class="sm">推荐</span></a>
-    <a href="./about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
-  </nav>`;
-    let next = html.replace(/<nav class="mainnav"[\s\S]*?<\/nav>/, nav);
-    next = next.replace(/<div class="themes"[\s\S]*?<\/div>/, themePicker());
-    if (next !== html) { fs.writeFileSync(file, next); console.log("nav patched:", f); }
+    if (active === null) return;   // 404 是独立兜底页，不挂站点头部
+    let next = html.replace(/<header class="top">[\s\S]*?<\/header>/, () => header("./", active));
+    if (next !== html) { fs.writeFileSync(file, next); console.log("header synced:", f); }
   });
 }
 
