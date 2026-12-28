@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const LOGOS = require("../assets/logos.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://wuyan.ximyan.com";
@@ -83,19 +84,42 @@ function head(o) {
 `;
 }
 
-/* ---------- 头部主题选择：一颗当前色 + 展开面板 ---------- */
-function themePicker(){
-  const items = [
+/* ---------- 头部设置：主题 / Logo / 站名，一个入口 ---------- */
+function settingsPanel(){
+  const themeItems = [
     ["paper", "p", "素纸"], ["celadon", "c", "青瓷"], ["amber", "a", "暖棕"], ["night", "n", "夜读"]
   ].map(([id, cls, name], i) =>
     `        <button class="tp" type="button" data-theme-btn="${id}" aria-pressed="${i === 0 ? "true" : "false"}"><i class="tp-swatch ${cls}" aria-hidden="true"></i>${name}</button>`
-  ).join("\n");
-  return `<div class="themepick" data-theme-pick>
-      <button class="themepick-btn" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="切换主题风格" title="切换主题风格">
-        <span class="tp-swatch p" data-tp-current aria-hidden="true"></span>
+  ).join("");
+  const logoItems = LOGOS.map((l, i) =>
+    `        <button type="button" data-logo-btn="${l.id}" aria-pressed="${i === 0 ? "true" : "false"}" title="${l.name}" aria-label="Logo：${l.name}">${l.svg}</button>`
+  ).join("");
+  return `<div class="setwrap" data-settings>
+      <button class="set-btn" type="button" aria-expanded="false" aria-controls="setMenu" aria-label="设置：主题、Logo、站名" title="设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2.9v2.6M12 18.5v2.6M2.9 12h2.6M18.5 12h2.6M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </button>
-      <div class="themepick-menu" id="themeMenu" role="menu" aria-label="主题风格">
-${items}
+      <div class="set-menu" id="setMenu" role="dialog" aria-label="设置">
+        <section class="set-sec">
+          <p class="set-h">主题</p>
+          <div class="set-themes">
+${themeItems}
+          </div>
+        </section>
+        <section class="set-sec">
+          <p class="set-h">Logo</p>
+          <div class="set-logos">
+${logoItems}
+          </div>
+          <p class="set-note" data-logo-note>${LOGOS[0].name}</p>
+        </section>
+        <section class="set-sec">
+          <p class="set-h">站名</p>
+          <div class="set-name">
+            <input class="set-input" type="text" maxlength="8" value="悟言" aria-label="网站名称" placeholder="悟言" autocomplete="off">
+            <button class="set-apply" type="button">应用</button>
+          </div>
+          <p class="set-tip">以上三项都只存在这台设备的浏览器里：换设备、换浏览器或清缓存后回到默认；不影响别人看到的站名与外观。</p>
+        </section>
       </div>
     </div>`;
 }
@@ -173,7 +197,7 @@ ${navMenus(root, active)}
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="搜准则或故事" autocomplete="off" aria-label="搜索准则">
     </label>
-    ${themePicker()}
+    ${settingsPanel()}
   </div>
 </header>
 `;
@@ -181,13 +205,14 @@ ${navMenus(root, active)}
 
 function footer(root) {
   return `<footer class="foot">
-  <div class="fseal"><i>悟</i>悟言</div>
+  <div class="fseal"><i class="fseal-mark">悟</i><span class="foot-brand">悟言</span></div>
   <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="${root}about.html" class="foot-link">关于</a> · <a href="${root}all.html" class="foot-link">全部 ${ENTRIES.length} 则</a> · <a href="${root}book.html" class="foot-link">小册子</a></div>
 </footer>
 `;
 }
 
 const SCRIPTS = (root) => `<script src="${root}data.js"></script>
+<script src="${root}assets/logos.js"></script>
 <script src="${root}assets/wuyan.js"></script>
 `;
 

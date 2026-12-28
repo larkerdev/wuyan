@@ -127,16 +127,25 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .search input::placeholder{color:var(--muted)}
-.themepick{position:relative;margin-left:4px;display:flex;align-items:center}
-/* 入口只占一颗点的位置：当前主题色，点开出面板 */
-.themepick-btn{
+/* ===== 设置：一个入口，面板里放主题 / Logo / 站名 ===== */
+.setwrap{position:relative;margin-left:4px;display:flex;align-items:center}
+.set-btn{
   display:grid;place-items:center;cursor:pointer;
   width:22px;height:22px;padding:0;border:0;border-radius:var(--r-circle);
-  background:transparent;transition:box-shadow var(--t-fast);
+  background:transparent;color:var(--muted);transition:color var(--t-fast),box-shadow var(--t-fast);
 }
-.themepick-btn:hover{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent-soft) 75%, transparent)}
-.themepick-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.themepick-btn .tp-swatch{width:17px;height:17px;flex:0 0 17px;border-radius:var(--r-circle)}
+.set-btn:hover{color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent-soft) 75%, transparent)}
+.set-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.set-btn[aria-expanded="true"]{color:var(--accent)}
+.set-menu{
+  position:absolute;right:0;top:calc(100% + 8px);
+  width:276px;max-width:calc(100vw - 20px);padding:14px 14px 13px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-pop);z-index:60;display:none;
+}
+.setwrap.open>.set-menu{display:block}
+.set-sec+.set-sec{margin-top:13px;padding-top:12px;border-top:1px solid var(--line2)}
+.set-h{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 8px}
 .tp-swatch{
   display:inline-block;border-radius:var(--r-circle);
   border:1px solid color-mix(in srgb, var(--ink) 28%, transparent);
@@ -145,28 +154,44 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 }
 .tp-swatch.p{background:#f7f3ea}.tp-swatch.c{background:#f0f5f3}
 .tp-swatch.a{background:#f8f0e4}.tp-swatch.n{background:#1b1e23}
-.themepick-menu{
-  position:absolute;right:0;top:calc(100% + 8px);
-  min-width:142px;padding:6px;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
-  box-shadow:var(--shadow-pop);
-  display:flex;flex-direction:column;gap:1px;
-  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
-  transition:opacity var(--t-fast),transform var(--t-fast);z-index:60;
-}
-.themepick.open>.themepick-menu,.themepick:not(.closing):hover>.themepick-menu,.themepick:focus-within>.themepick-menu{
-  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
-}
-/* 选完先收起：暂时屏蔽 hover / 焦点展开 */
-.themepick.closing>.themepick-menu{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px)}
-.themepick-menu .tp{
-  display:flex;align-items:center;gap:9px;width:100%;
-  padding:7px 9px;border:0;border-radius:var(--r-sm);background:none;cursor:pointer;
+.set-themes{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.set-themes .tp{
+  display:flex;align-items:center;gap:8px;width:100%;
+  padding:6px 7px;border:0;border-radius:var(--r-sm);background:none;cursor:pointer;
   font:inherit;font-size:var(--fs-nav);letter-spacing:.06em;color:var(--ink);text-align:left;transition:var(--t-fast);
 }
-.themepick-menu .tp:hover{background:var(--accent-soft);color:var(--accent)}
-.themepick-menu .tp[aria-pressed="true"]{color:var(--ink);font-weight:500}
-.themepick-menu .tp[aria-pressed="true"] .tp-swatch{box-shadow:0 0 0 2px var(--accent)}
+.set-themes .tp .tp-swatch{width:15px;height:15px;flex:0 0 15px}
+.set-themes .tp:hover{background:var(--accent-soft);color:var(--accent)}
+.set-themes .tp[aria-pressed="true"]{color:var(--ink);font-weight:500}
+.set-themes .tp[aria-pressed="true"] .tp-swatch{box-shadow:0 0 0 2px var(--accent)}
+.set-logos{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.set-logos button{
+  aspect-ratio:1;display:grid;place-items:center;padding:2px;border:1px solid var(--line);
+  border-radius:var(--r-sm);background:none;color:var(--seal);cursor:pointer;transition:var(--t-fast);
+}
+.set-logos button:hover{border-color:var(--accent)}
+.set-logos button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.set-logos svg{width:100%;height:100%;display:block}
+.set-note{font-family:var(--sans);font-size:10.5px;color:var(--muted);margin:7px 0 0;letter-spacing:.04em}
+.set-name{display:flex;gap:6px}
+.set-input{
+  flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:var(--fs-sub);color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:5px 8px;
+}
+.set-input:focus{outline:none;border-color:var(--accent)}
+.set-apply{
+  flex:0 0 auto;font-family:var(--sans);font-size:var(--fs-sm);padding:0 11px;
+  border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);
+  cursor:pointer;transition:var(--t-fast);
+}
+.set-apply:hover{border-color:var(--accent);color:var(--accent)}
+.set-tip{font-family:var(--sans);font-size:10.5px;line-height:1.75;color:var(--muted);margin:9px 0 0}
+/* 印章 logo：JS 注入 SVG 后由 SVG 接管形状 */
+.seal.logo-svg{border:0;padding:0;border-radius:var(--r-md)}
+.seal.logo-svg::after{display:none}
+.seal.logo-svg svg{width:100%;height:100%;display:block}
+.fseal-mark.logo-svg{border:0!important;padding:0;overflow:hidden}
+.fseal-mark.logo-svg svg{width:100%;height:100%;display:block}
 
 /* ===== 首屏 ===== */
 .hero{
@@ -625,9 +650,8 @@ html[data-theme="night"] .fab-play{color:#131518}
   .mainnav .lg{display:none}
   .mainnav .sm{display:inline}
   .navdrop{flex:0 0 auto}
-  .themepick{margin-left:0}
-  .themepick-btn{width:26px;height:26px}
-  .themepick-btn .tp-swatch{width:16px;height:16px;flex:0 0 16px}
+  .setwrap{margin-left:0}
+  .set-btn{width:26px;height:26px}
   .navdrop-btn{padding:5px 3px;font-size:var(--fs-nav);letter-spacing:0;gap:2px}
   .navdrop-btn.on::after{left:5px;right:5px}
   .navdrop-btn .caret{border-left-width:3px;border-right-width:3px;border-top-width:4px}
@@ -979,7 +1003,7 @@ html[data-theme="night"] .fab-play{color:#131518}
 
   /* 全站隐藏：头部、浮动朗读、跳过链接、交互按钮、面包屑导航、搜索、主题入口 */
   .top,.fab,.skip,.act-row,.detail-tools,.detail-nav,.search,.search-toggle,
-  .themepick,.themepick-menu,.navdrop,.navdrop-menu,.theme-panel,.st-tools,.print-hint,
+  .setwrap,.set-menu,.navdrop,.navdrop-menu,.theme-panel,.st-tools,.print-hint,
   .rail,.rail-item,.pane-all,.st-eye,.entry .more,.print-only-off{display:none!important}
 
   /* 版心铺满纸面 */

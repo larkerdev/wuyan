@@ -43,59 +43,108 @@
     return ENTRIES.filter(function (x) { return x.no === n; })[0] || null;
   }
 
-  /* ================= 主题 ================= */
+  /* ================= 设置：主题 / Logo / 站名（只存本机） ================= */
   var THEMES = ["paper", "celadon", "amber", "night"];
-
-  var SWATCH = { paper: "p", celadon: "c", amber: "a", night: "n" };
+  var DEFAULT_NAME = "悟言";
 
   function setTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t));
     });
-    var cur = document.querySelector("[data-tp-current]");
-    if (cur) cur.className = "tp-swatch " + (SWATCH[t] || "p");
     try { localStorage.setItem("wuyan-theme", t); } catch (e) {}
   }
 
-  /* 主题收敛成一个入口：点开面板选，选完收起 */
-  (function initThemePick(){
-    var pick = document.querySelector("[data-theme-pick]");
-    if (!pick) return;
-    var btn = pick.querySelector(".themepick-btn");
-    function open(on){
-      pick.classList.toggle("open", on);
+  function logoList() { return (window.WY_LOGOS || []); }
+
+  function applyLogo(id, remember) {
+    var list = logoList(), item = null;
+    list.forEach(function (x) { if (x.id === id) item = x; });
+    if (!item) item = list[0];
+    if (!item) return;
+    document.querySelectorAll(".seal, .fseal-mark").forEach(function (seal) {
+      seal.innerHTML = item.svg;
+      seal.classList.add("logo-svg");
+      seal.setAttribute("data-logo", item.id);
+    });
+    document.querySelectorAll("[data-logo-btn]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.logoBtn === item.id));
+    });
+    var note = document.querySelector("[data-logo-note]");
+    if (note) note.textContent = item.name;
+    if (remember) { try { localStorage.setItem("wuyan-logo", item.id); } catch (e) {} }
+  }
+
+  function applyName(name, remember) {
+    var n = String(name || "").replace(/\s+/g, "");
+    if (!n) n = DEFAULT_NAME;
+    document.querySelectorAll(".brand-name, .foot-brand").forEach(function (el) { el.textContent = n; });
+    if (document.title.indexOf(DEFAULT_NAME) >= 0) {
+      document.title = document.title.split(DEFAULT_NAME).join(n);
+    }
+    var sr = document.querySelector(".sr-only");
+    if (sr && sr.textContent.indexOf(DEFAULT_NAME) >= 0) {
+      sr.textContent = sr.textContent.split(DEFAULT_NAME).join(n);
+    }
+    var input = document.querySelector(".set-input");
+    if (input && input.value !== n) input.value = n;
+    if (remember) {
+      try {
+        if (n === DEFAULT_NAME) localStorage.removeItem("wuyan-name");
+        else localStorage.setItem("wuyan-name", n);
+      } catch (e) {}
+    }
+  }
+
+  /* 一个入口：点开面板，面板里三组设置 */
+  (function initSettings() {
+    var wrap = document.querySelector("[data-settings]");
+    if (!wrap) return;
+    var btn = wrap.querySelector(".set-btn");
+    function open(on) {
+      wrap.classList.toggle("open", on);
       if (btn) btn.setAttribute("aria-expanded", String(on));
     }
-    if (btn) btn.addEventListener("click", function(ev){
+    if (btn) btn.addEventListener("click", function (ev) {
       ev.preventDefault(); ev.stopPropagation();
-      open(!pick.classList.contains("open"));
+      open(!wrap.classList.contains("open"));
     });
-    pick.querySelectorAll("[data-theme-btn]").forEach(function (b) {
-      b.addEventListener("click", function(){
-        setTheme(b.dataset.themeBtn);
-        open(false);
-        /* 选完立刻收起：短暂屏蔽 hover 展开，否则鼠标还压在上面又会弹回来 */
-        pick.classList.add("closing");
-        setTimeout(function(){ pick.classList.remove("closing"); }, 700);
-        if (btn) btn.focus();
-      });
+    wrap.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+      b.addEventListener("click", function () { setTheme(b.dataset.themeBtn); });
     });
-    document.addEventListener("click", function(ev){
-      if (!pick.contains(ev.target)) open(false);
+    wrap.querySelectorAll("[data-logo-btn]").forEach(function (b) {
+      b.addEventListener("click", function () { applyLogo(b.dataset.logoBtn, true); });
     });
-    pick.addEventListener("keydown", function(ev){
-      if (ev.key === "Escape" && pick.classList.contains("open")) { open(false); if (btn) btn.focus(); }
+    var apply = wrap.querySelector(".set-apply");
+    var input = wrap.querySelector(".set-input");
+    function commitName() {
+      applyName(input ? input.value : "", true);
+      if (input) input.blur();
+    }
+    if (apply) apply.addEventListener("click", commitName);
+    if (input) input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); commitName(); }
+    });
+    document.addEventListener("click", function (ev) { if (!wrap.contains(ev.target)) open(false); });
+    wrap.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && wrap.classList.contains("open")) { open(false); if (btn) btn.focus(); }
     });
   })();
 
-  (function initTheme() {
-    var t = null;
-    try { t = localStorage.getItem("wuyan-theme"); } catch (e) {}
+  /* 载入本机设置：主题 → logo → 站名 */
+  (function initPrefs() {
+    var t = null, lg = null, nm = null;
+    try {
+      t = localStorage.getItem("wuyan-theme");
+      lg = localStorage.getItem("wuyan-logo");
+      nm = localStorage.getItem("wuyan-name");
+    } catch (e) {}
     if (!t || THEMES.indexOf(t) < 0) {
       t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper";
     }
     setTheme(t);
+    applyLogo(lg || "a", false);
+    if (nm) applyName(nm, false);
   })();
 
   /* ================= 头部搜索（三页共用） ================= */
