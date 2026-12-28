@@ -23,10 +23,14 @@
 ├── about.html           关于页
 ├── assets/
 │   ├── style.css        全站共用样式（含分类页、视角总览、浮动朗读按钮、段落高亮与打印样式）
+│   ├── fonts/           自托管字体子集 ×3：noto-serif-sc-400 / noto-serif-sc-600 / noto-sans-sc-400（woff2，合计 875KB）
 │   ├── wuyan.js         共享层：数据整理 + 主题切换（单入口面板）+ 头部搜索跳转 + 子菜单展开 + 在读/计划本机记录
 │   └── detail.js        详情页脚本：朗读（分段/高亮/连播）+ 标记在读/计划 + 复制链接 + 上下则键盘（静态页与兼容入口共用）
 ├── data.js              数据层：分类、63 则条目、场景与阶段标签、怎么做（唯一内容源）
-├── tools/make-pages.js  页面生成器：读 data.js，产出首页 / 全部 / 三总览 / 19 分类页 / 57 个详情页 / sitemap（Node 内置模块，无依赖）
+├── tools/
+│   ├── make-pages.js    页面生成器：读 data.js，产出首页 / 全部 / 三总览 / 22 分类页 / 63 个详情页 / sitemap（Node 内置模块，无依赖）
+│   ├── subset-fonts.sh  字体子集脚本：改内容后重跑，把 Noto Serif/Sans SC 裁成 assets/fonts/ 下的 woff2
+│   └── og.html          社交站卡版式源（1200×630）
 ├── 404.html             找不到页面时的兜底页，带「回首页」
 ├── robots.txt           允许收录，并指向 sitemap.xml
 ├── .nojekyll            跳过后处理，避免静态资源被 Jekyll 处理
@@ -48,7 +52,7 @@
 改完跑一次生成器，把页面刷出来：
 
 ```bash
-node tools/make-pages.js      # 产出 24 个页面 + sitemap.xml
+node tools/make-pages.js      # 产出 27 个页面（含分类页）+ 63 个详情页 + sitemap.xml
 ```
 
 编号、条数、分类计数、搜索、分类页数量、头部三个下拉菜单与 sitemap 都由数据自动算；详情 / 关于 / 404 三张手写页的 `<nav class="mainnav">` 也会在每次生成时被同一份菜单覆盖，不用手改。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
@@ -89,3 +93,15 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17mtsjaq40j
 直接双击 `index.html` 即可；因为数据用 `<script src>` 引入而不是 fetch，`file://` 下也能正常显示。也可以在根目录跑 `python3 -m http.server 8000` 后用 `http://localhost:8000` 看，和线上行为一致。
 
 在读 / 推荐：`reading.html`（本机标记为在读的准则）、`recommend.html`（5 组 18 则编排读法 + 我的计划）。两者数据只存浏览器 `localStorage["wuyan.v1"]`，不联网。
+
+## 字体维护
+
+站内字体为自托管子集（`assets/fonts/`），不依赖任何外部 CDN：
+
+- `noto-serif-sc-400.woff2`（承担 400/500）、`noto-serif-sc-600.woff2`（承担 600/700）、`noto-sans-sc-400.woff2`（承担 300/400/500）
+- 字符集取自全部页面与脚本的实际用字。**新增条目或改写文案后要重跑一次子集**，否则新出现的字会回落系统字体：
+
+```bash
+bash tools/subset-fonts.sh   # 先 pip install fonttools brotli
+node tools/make-pages.js
+```

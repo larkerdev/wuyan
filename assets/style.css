@@ -1,4 +1,9 @@
 /* 悟言 · 全部样式（列表页 / 详情页 / 凡例页共用） */
+/* ===== 自托管字体（Noto Serif/Sans SC 子集，仅本站用字） ===== */
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:400 500;font-display:swap;src:url("fonts/noto-serif-sc-400.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:600 700;font-display:swap;src:url("fonts/noto-serif-sc-600.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:300 500;font-display:swap;src:url("fonts/noto-sans-sc-400.woff2") format("woff2")}
+
 /* ===== 主题变量 ===== */
 :root{
   --bg:#f7f3ea;
