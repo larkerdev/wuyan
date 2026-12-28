@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body>
+<body class="is-index">
 
 <header class="top">
   <a class="brand" href="./index.html" aria-label="悟言 首页">
@@ -19,13 +19,11 @@
       <span class="brand-sub">为人处世 · 四十二则与故事</span>
     </span>
   </a>
-    <nav class="mainnav" aria-label="站点导航">
-    <a href="./index.html" class="on">全部准则</a>
-    <a href="./index.html?axis=cat">按性质</a>
-    <a href="./index.html?axis=scene">按场景</a>
+  <nav class="mainnav" aria-label="站点导航">
+    <a href="./index.html" class="on" aria-current="page">全部准则</a>
     <a href="./about.html">凡例</a>
   </nav>
-<div class="top-right">
+  <div class="top-right">
     <button class="search-toggle" id="searchToggle" aria-label="搜索准则" aria-expanded="false" aria-controls="searchBox">
       <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </button>
@@ -190,6 +188,8 @@ document.getElementById("lucky").addEventListener("click", function(){
 
 /* 搜索 */
 var q = document.getElementById("q");
+var kwParam = new URLSearchParams(location.search).get("q");
+if(kwParam){ q.value = kwParam; railKw = kwParam.trim(); }
 var timer = null;
 q.addEventListener("input", function(){
   clearTimeout(timer);
@@ -198,20 +198,6 @@ q.addEventListener("input", function(){
     renderRail();
     renderList(q.value);
   }, 160);
-});
-
-var searchToggle = document.getElementById("searchToggle");
-var searchBox = document.getElementById("searchBox");
-searchToggle.addEventListener("click", function(){
-  var on = searchBox.classList.toggle("mobile-on");
-  searchToggle.setAttribute("aria-expanded", String(on));
-  if(on) q.focus();
-});
-document.addEventListener("click", function(ev){
-  if(!searchBox.classList.contains("mobile-on")) return;
-  if(searchBox.contains(ev.target) || searchToggle.contains(ev.target)) return;
-  searchBox.classList.remove("mobile-on");
-  searchToggle.setAttribute("aria-expanded","false");
 });
 
 /* 底数随数据变，不硬编码 */
@@ -225,7 +211,7 @@ document.querySelectorAll(".seg button").forEach(function(x){
 });
 
 renderRail();
-renderList("");
+renderList(q.value);
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* 悟言 · 共享层：数据整理 + 主题切换（列表页与详情页共用） */
+/* 悟言 · 共享层：数据整理 + 主题切换 + 头部搜索（三页共用） */
 (function () {
   var D = window.WUYAN_DATA || {};
   var CATS = D.CATS || [];
@@ -55,6 +55,34 @@
       t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper";
     }
     setTheme(t);
+  })();
+
+  /* ================= 头部搜索（三页共用） ================= */
+  (function initHeaderSearch(){
+    var box = document.getElementById("searchBox");
+    var tog = document.getElementById("searchToggle");
+    var q = document.getElementById("q");
+    if(!box || !q) return;
+    if(tog){
+      tog.addEventListener("click", function(){
+        var on = box.classList.toggle("mobile-on");
+        tog.setAttribute("aria-expanded", String(on));
+        if(on) q.focus();
+      });
+    }
+    document.addEventListener("click", function(ev){
+      if(!box.classList.contains("mobile-on")) return;
+      if(box.contains(ev.target) || (tog && tog.contains(ev.target))) return;
+      box.classList.remove("mobile-on");
+      if(tog) tog.setAttribute("aria-expanded","false");
+    });
+    /* 详情页、凡例页：回车带着关键词回列表页搜 */
+    q.addEventListener("keydown", function(ev){
+      if(ev.key !== "Enter") return;
+      if(document.body.classList.contains("is-index")) return;
+      var kw = q.value.trim();
+      location.href = "./index.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
+    });
   })();
 
   window.WY = {
