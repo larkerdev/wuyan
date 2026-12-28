@@ -752,7 +752,7 @@ ${urls.map(u => `  <url><loc>${SITE}/${u.replace(/&/g, "&amp;")}</loc><lastmod>$
 `;
 }
 
-/* ---------- 把手写页（详情 / 凡例 / 404）的头部导航刷成同一套 ---------- */
+/* ---------- 把手写页（详情 / 关于 / 404）的头部导航刷成同一套 ---------- */
 function patchHandNav(){
   const map = { "detail.html": "", "about.html": "about", "404.html": null };
   Object.keys(map).forEach(f => {
@@ -788,4 +788,4 @@ write("sitemap.xml", sitemap());
 patchHandNav();
 
 const count = 5 + AXES.length + CATS.length + SCENES.length + STAGES.length + ENTRIES.length;
-console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页已静态化为 detail/<no>.html，detail.html 保留为带参入口）`);
+console.log(`\n共生成 ${count} 个页面（不含手写的 about.html / 404.html，头部已同步）+ sitemap.xml（${count + 1} 条 URL，含 about）；详情页为 detail/<no>.html，detail.html 保留为带参入口`);

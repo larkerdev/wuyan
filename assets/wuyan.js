@@ -117,7 +117,7 @@
       box.classList.remove("mobile-on");
       if(tog) tog.setAttribute("aria-expanded","false");
     });
-    /* 详情页、凡例页、分类页：回车带着关键词回「全部准则」搜 */
+    /* 详情页、关于页、分类页：回车带着关键词回「全部准则」搜 */
     q.addEventListener("keydown", function(ev){
       if(ev.key !== "Enter") return;
       /* 首页与「全部准则」自己处理搜索（后者在本页过滤），只有别的页才跳过去 */

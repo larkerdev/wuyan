@@ -18,12 +18,12 @@
 ├── scene/               分类页 ×7（campus / work / home / friend / daily / online / self）
 ├── stage/               分类页 ×5（school / college / career / family / elder）
 ├── detail/              详情页 ×63：detail/<no>.html，每则一个独立页面（由生成器产出）
-├── sitemap.xml          全站收录清单（90 条 URL：27 个静态页 + 63 条详情，由生成器产出）
+├── sitemap.xml          全站收录清单（91 条 URL：28 个静态页 + 63 条详情，由生成器产出；不含 detail.html 兼容入口与 404）
 ├── detail.html          兼容入口：detail.html?no=12 仍可打开（noindex），正文改由 detail/<no>.html 承载
 ├── about.html           关于页
 ├── assets/
 │   ├── style.css        全站共用样式（含分类页、视角总览、浮动朗读按钮、段落高亮与打印样式）
-│   ├── fonts/           自托管字体子集 ×3：noto-serif-sc-400 / noto-serif-sc-600 / noto-sans-sc-400（woff2，合计 875KB）
+│   ├── fonts/           自托管字体子集 ×3：noto-serif-sc-400 / noto-serif-sc-600 / noto-sans-sc-400（woff2，合计 824KB）
 │   ├── wuyan.js         共享层：数据整理 + 主题切换（单入口面板）+ 头部搜索跳转 + 子菜单展开 + 在读/计划本机记录
 │   └── detail.js        详情页脚本：朗读（分段/高亮/连播）+ 标记在读/计划 + 复制链接 + 上下则键盘（静态页与兼容入口共用）
 ├── data.js              数据层：分类、63 则条目、场景与阶段标签、怎么做（唯一内容源）
@@ -52,7 +52,7 @@
 改完跑一次生成器，把页面刷出来：
 
 ```bash
-node tools/make-pages.js      # 产出 27 个页面（含分类页）+ 63 个详情页 + sitemap.xml
+node tools/make-pages.js      # 产出 28 个静态页（含 19 个分类页与 3 个总览页）+ 63 个详情页 + sitemap.xml
 ```
 
 编号、条数、分类计数、搜索、分类页数量、头部三个下拉菜单与 sitemap 都由数据自动算；详情 / 关于 / 404 三张手写页的 `<nav class="mainnav">` 也会在每次生成时被同一份菜单覆盖，不用手改。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
@@ -86,7 +86,7 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17mtsjaq40j
 
 飞书云盘「想法创意 / 悟言」：https://my.feishu.cn/drive/folder/NG7FfRXZrlCYOjdgILDcBRfh6Fc
 
-云盘与本地同构：根目录为 `data.js` + `README.md`（网页本体以发布应用形式在线，源文件在 GitHub 仓库）；`docs/` 为四份文档。
+云盘与本地同构：根目录为 `data.js` + `README.md`；`docs/` 为四份文档。云盘的 `data.js` 是内容快照（方便在云端直接看数据），**唯一权威源仍是仓库里的 `data.js`**，改内容请改仓库并重生成，再覆盖这份快照。
 
 ## 本地预览
 
