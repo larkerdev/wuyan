@@ -184,7 +184,7 @@ ${navMenus(root, active)}
 function footer(root) {
   return `<footer class="foot">
   <div class="fseal"><i>悟</i>悟言</div>
-  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="${root}about.html" class="foot-link">关于</a> · <a href="${root}all.html" class="foot-link">全部 ${ENTRIES.length} 则</a></div>
+  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="${root}about.html" class="foot-link">关于</a> · <a href="${root}all.html" class="foot-link">全部 ${ENTRIES.length} 则</a> · <a href="${root}book.html" class="foot-link">小册子</a></div>
 </footer>
 `;
 }
@@ -387,7 +387,7 @@ function allPage() {
     <p class="eyebrow">全部准则</p>
     <h1>${ENTRIES.length} 则，按性质排开</h1>
     <p class="lede">按性质分成七类，每类下面按顺序排。想按场景或阶段看，从${AXES.slice(1).map(a => `<a class="inline-link" href="./${a.file}">${a.label}</a>`).join("、")}进。</p>
-    <p class="lede print-hint"><button class="tool print-btn" type="button" onclick="window.print()">打印全册</button> 打印时会去掉导航与按钮，只留标题、要义与标签，A4 单栏。</p>
+    <p class="lede print-hint"><button class="tool print-btn" type="button" onclick="window.print()">打印这本清单</button> 打印时会去掉导航与按钮，只留标题、要义与标签；想装订成小书，用<a class="inline-link" href="./book.html">小册子版</a>。</p>
   </header>
 
   <div class="wrap">
@@ -685,9 +685,64 @@ ${SCRIPTS(root)}<script src="${root}assets/detail.js"></script>
 `;
 }
 
+/* ---------- 小册子（book.html）：封面 + 目录 + 按性质连排，打印即成册 ---------- */
+function bookPage() {
+  const root = "./";
+  const today = new Date().toISOString().slice(0, 10);
+  const toc = CATS.map(c => {
+    const list = ENTRIES.filter(e => e.cat === c.id);
+    return `<li><b>${esc(c.name)}</b><span>${list.length} 则</span>
+      <em>${list.map(e => `<a href="#n${e.no}">${esc(e.title)}</a>`).join("、")}</em></li>`;
+  }).join("\n");
+  const body = CATS.map(c => {
+    const list = ENTRIES.filter(e => e.cat === c.id);
+    return `<section class="bk-part">
+  <h2 class="bk-cat"><i>${esc(c.seal)}</i>${esc(c.name)}<span>${list.length} 则</span></h2>
+  <p class="bk-cat-desc">${esc(c.desc)}</p>
+${list.map(e => `<article class="bk-entry" id="n${e.no}">
+  <h3><span class="bk-no">${e.pad}</span>${esc(e.title)}</h3>
+  <p class="bk-gist">${esc(e.gist)}</p>
+  <p class="bk-why">${esc(e.explain)}</p>
+  <div class="bk-story">${esc(e.story)}</div>
+  <ol class="bk-todo">${e.todo.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+  <p class="bk-lesson"><b>启示</b>${esc(e.lesson)}</p>
+</article>`).join("\n")}
+</section>`;
+  }).join("\n");
+
+  return head({
+    title: `小册子 · ${ENTRIES.length} 则 · 悟言`,
+    desc: `悟言 ${ENTRIES.length} 则为人处世准则的小册子版：封面、目录、按性质连排，A4 打印即可装订。`,
+    path: "book.html",
+    root
+  }) + header(root, "") + `
+<main class="page book" id="main">
+  <section class="bk-cover">
+    <div class="bk-seal">悟</div>
+    <h1>悟言</h1>
+    <p class="bk-sub">为人处世 · ${ENTRIES.length} 则与故事</p>
+    <p class="bk-quote">世事洞明皆学问，<br>人情练达即文章。</p>
+    <p class="bk-cite">——《红楼梦》</p>
+    <p class="bk-meta">七类性质 · 七类场景 · 五个人生阶段<br>${today} · larkerdev.github.io/wuyan</p>
+    <p class="bk-hint print-hint">屏幕上只是一份可读的底稿；点「打印成册」或用浏览器打印（A4、默认边距）即得可直接装订的小册子。</p>
+    <p class="print-hint"><button class="tool print-btn" type="button" onclick="window.print()">打印成册</button></p>
+  </section>
+
+  <section class="bk-toc">
+    <h2>目录</h2>
+    <ol>${toc}</ol>
+  </section>
+
+  ${body}
+
+  <p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · 故事皆为原创虚构 · larkerdev.github.io/wuyan</p>
+</main>
+` + footer(root) + SCRIPTS(root);
+}
+
 /* ---------- sitemap ---------- */
 function sitemap() {
-  const urls = ["index.html", "all.html", "about.html", "reading.html", "recommend.html", ...AXES.map(a => a.file)];
+  const urls = ["index.html", "all.html", "book.html", "about.html", "reading.html", "recommend.html", ...AXES.map(a => a.file)];
   CATS.forEach(c => urls.push(`cat/${c.id}.html`));
   SCENES.forEach(s => urls.push(`scene/${s.id}.html`));
   STAGES.forEach(s => urls.push(`stage/${s.id}.html`));
@@ -730,9 +785,10 @@ AXES.forEach(a => {
 });
 write("reading.html", readingPage());
 write("recommend.html", recommendPage());
+write("book.html", bookPage());
 ENTRIES.forEach(e => write(`detail/${e.no}.html`, detailPage(e)));
 write("sitemap.xml", sitemap());
 patchHandNav();
 
-const count = 4 + AXES.length + CATS.length + SCENES.length + STAGES.length + ENTRIES.length;
+const count = 5 + AXES.length + CATS.length + SCENES.length + STAGES.length + ENTRIES.length;
 console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页已静态化为 detail/<no>.html，detail.html 保留为带参入口）`);
