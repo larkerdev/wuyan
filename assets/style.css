@@ -535,7 +535,10 @@ html[data-theme="night"] .fab-play{color:#131518}
   .detail-wrap{padding-top:20px}
 }
 
-/* 详情页正文里的二级导航：分类 / 场景，点回列表对应分组 */
+/* 详情页正文里的二级导航：分类 / 场景 / 阶段，点回列表对应分组 */
+.detail-where{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:-4px 0 14px}
+.detail-where .k-link{color:var(--ink2)}
+.detail-where .k-link:hover{color:var(--accent)}
 .detail-kicker .k-link{color:inherit;transition:.2s}
 .detail-kicker .k-link b{transition:.2s}
 .detail-kicker .k-link:hover,.detail-kicker .k-link:hover b{color:var(--accent)}

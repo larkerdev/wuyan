@@ -5,10 +5,14 @@
   var ENTRIES = D.ENTRIES || [];
   var SCENES = D.SCENES || [];
   var SCENE_OF = D.SCENE_OF || {};
+  var STAGES = D.STAGES || [];
+  var STAGE_OF = D.STAGE_OF || {};
   var TODO_OF = D.TODO_OF || {};
 
   var SCENE_NAME = {};
   SCENES.forEach(function (s) { SCENE_NAME[s.id] = s.name; });
+  var STAGE_NAME = {};
+  STAGES.forEach(function (s) { STAGE_NAME[s.id] = s.name; });
 
   /* 补齐编号、分类名、场景与做法（都以标题为键，改标题要同步改 data.js 里的 SCENE_OF / TODO_OF） */
   ENTRIES.forEach(function (e, i) {
@@ -17,15 +21,21 @@
     e.catName = (CATS.filter(function (c) { return c.id === e.cat; })[0] || {}).name || "";
     e.scenes = (SCENE_OF[e.title] || []).slice();
     e.todo = TODO_OF[e.title] || [];
+    e.stages = (STAGE_OF[e.title] || []).slice();
   });
 
   function sceneNames(e) {
     return e.scenes.map(function (id) { return SCENE_NAME[id] || ""; }).filter(Boolean);
   }
 
+  function stageNames(e) {
+    return e.stages.map(function (id) { return STAGE_NAME[id] || ""; }).filter(Boolean);
+  }
+
   function hay(e) {
     return e.title + e.gist + e.explain + e.story + e.lesson + e.catName
-      + sceneNames(e).join("") + e.scenes.join("");
+      + sceneNames(e).join("") + e.scenes.join("")
+      + stageNames(e).join("") + e.stages.join("");
   }
 
   function byNo(no) {
@@ -87,6 +97,7 @@
 
   window.WY = {
     CATS: CATS, ENTRIES: ENTRIES, SCENES: SCENES, SCENE_NAME: SCENE_NAME,
-    sceneNames: sceneNames, hay: hay, byNo: byNo, setTheme: setTheme
+    STAGES: STAGES, STAGE_NAME: STAGE_NAME,
+    sceneNames: sceneNames, stageNames: stageNames, hay: hay, byNo: byNo, setTheme: setTheme
   };
 })();

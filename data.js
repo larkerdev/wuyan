@@ -331,5 +331,59 @@ const TODO_OF = {
 };
 
 
-window.WUYAN_DATA = {CATS: CATS, ENTRIES: ENTRIES, SCENES: SCENES, SCENE_OF: SCENE_OF, TODO_OF: TODO_OF};
+const STAGES = [
+  {id:"school",  seal:"学", name:"中小学",       desc:"在校读书那几年，先把人和话学明白。"},
+  {id:"college", seal:"青", name:"大学与初入社会", desc:"第一次自己做决定，也第一次没人管。"},
+  {id:"career",  seal:"职", name:"职场这些年",   desc:"事要成，人要处，边界要守。"},
+  {id:"family",  seal:"家", name:"成家之后",     desc:"最近的人，最需要分寸。"},
+  {id:"elder",   seal:"孝", name:"与长辈相处",   desc:"好意要接住，界限也要说清。"}
+];
+
+/* 阶段归属：以标题为键，1～3 段，第一项为主阶段 */
+const STAGE_OF = {
+  "先听后说":["school","career"],
+  "会拒绝":["school","career"],
+  "不说满话":["school","career"],
+  "文字里补一句软话":["school","career"],
+  "对家人也要说清楚话":["family","elder"],
+  "跟家里人要商量，不要通知":["family","elder"],
+  "记住小事":["school","family"],
+  "赞美到具体":["school","career"],
+  "背后说好话":["school","career"],
+  "求人先给人退路":["college","career"],
+  "对「无用」的人也客气":["school","career"],
+  "谢要谢到点上":["school","career"],
+  "对长辈的好意，先接住再改口":["school","family","elder"],
+  "守时":["school","college","career"],
+  "不越界":["school","career"],
+  "救急不救穷":["career","family"],
+  "关系要有刻度":["school","career"],
+  "求助带着方案来":["college","career"],
+  "朋友圈不是会议室":["college","career"],
+  "在公共场合把声音放小一点":["school","college"],
+  "不争一时之气":["school","career"],
+  "先解决再抱怨":["career","family"],
+  "被误解不急着辩":["school","career"],
+  "得意时收着":["school","career"],
+  "别在深夜发长消息":["college","career"],
+  "不把坏情绪留给最亲近的人":["school","family"],
+  "给自己留一件不必有用的事":["college","career"],
+  "说到做到":["school","career"],
+  "功劳外推，责任内收":["career"],
+  "慎独":["school","college"],
+  "不占小便宜":["school","career"],
+  "不拿别人的标准量自己":["school","college"],
+  "有来有往":["school","family"],
+  "吃亏吃在明处":["career","family"],
+  "感恩要及时":["school","family","elder"],
+  "送礼送需要":["family","elder","career"],
+  "汇报讲结果":["career"],
+  "群里先回一句":["school","career"],
+  "公开留面子，私下讲问题":["school","career"],
+  "不与小人缠斗，但要留痕":["career"],
+  "重要的事不要只发在群里":["career","family"],
+  "善始善终":["school","career"]
+};
+
+window.WUYAN_DATA = {CATS: CATS, ENTRIES: ENTRIES, SCENES: SCENES, SCENE_OF: SCENE_OF, TODO_OF: TODO_OF, STAGES: STAGES, STAGE_OF: STAGE_OF};
 })();

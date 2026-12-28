@@ -87,6 +87,11 @@
           return '<a class="k-link" href="./index.html?axis=scene#g-' + id + '">' + (WY.SCENE_NAME[id] || id) + '</a>';
         }).join('<span class="k-sep">·</span>')
       + ' ／ 第 ' + e.no + ' 则</p>'
+      + '<p class="detail-where">常用于 '
+      + e.stages.map(function(id){
+          return '<a class="k-link" href="./index.html?axis=stage#g-' + id + '">' + (WY.STAGE_NAME[id] || id) + '</a>';
+        }).join('<span class="k-sep">·</span>')
+      + '</p>'
     + '<h1 class="detail-title">' + e.title + '</h1>'
     + '<p class="detail-gist">' + e.gist + '</p>'
     + '<div class="blk"><h4>为什么</h4><p>' + e.explain + '</p></div>'
