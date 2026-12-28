@@ -73,6 +73,23 @@ function head(o) {
 `;
 }
 
+/* ---------- 头部主题选择：一颗当前色 + 展开面板 ---------- */
+function themePicker(){
+  const items = [
+    ["paper", "p", "素纸"], ["celadon", "c", "青瓷"], ["amber", "a", "暖棕"], ["night", "n", "夜读"]
+  ].map(([id, cls, name], i) =>
+    `        <button class="tp" type="button" data-theme-btn="${id}" aria-pressed="${i === 0 ? "true" : "false"}"><i class="tp-swatch ${cls}" aria-hidden="true"></i>${name}</button>`
+  ).join("\n");
+  return `<div class="themepick" data-theme-pick>
+      <button class="themepick-btn" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="切换主题风格" title="切换主题风格">
+        <span class="tp-swatch p" data-tp-current aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>
+      </button>
+      <div class="themepick-menu" id="themeMenu" role="menu" aria-label="主题风格">
+${items}
+      </div>
+    </div>`;
+}
+
 /* ---------- 头部三组子菜单（性质 / 场景 / 阶段） ---------- */
 function navMenus(root, active){
   const conf = [
@@ -125,12 +142,7 @@ ${navMenus(root, active)}
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="搜准则或故事" autocomplete="off" aria-label="搜索准则">
     </label>
-    <div class="themes" role="group" aria-label="切换主题">
-      <button class="dot p" data-theme-btn="paper" aria-pressed="true" aria-label="素纸（浅米色）" title="素纸"></button>
-      <button class="dot c" data-theme-btn="celadon" aria-pressed="false" aria-label="青瓷（青绿）" title="青瓷"></button>
-      <button class="dot a" data-theme-btn="amber" aria-pressed="false" aria-label="暖棕（褐黄）" title="暖棕"></button>
-      <button class="dot n" data-theme-btn="night" aria-pressed="false" aria-label="夜读（深色）" title="夜读"></button>
-    </div>
+    ${themePicker()}
   </div>
 </header>
 `;
@@ -435,7 +447,8 @@ function patchHandNav(){
 ${navMenus("./", active)}
     <a href="./about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>`;
-    const next = html.replace(/<nav class="mainnav"[\s\S]*?<\/nav>/, nav);
+    let next = html.replace(/<nav class="mainnav"[\s\S]*?<\/nav>/, nav);
+    next = next.replace(/<div class="themes"[\s\S]*?<\/div>/, themePicker());
     if (next !== html) { fs.writeFileSync(file, next); console.log("nav patched:", f); }
   });
 }

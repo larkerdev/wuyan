@@ -46,17 +46,48 @@
   /* ================= 主题 ================= */
   var THEMES = ["paper", "celadon", "amber", "night"];
 
+  var SWATCH = { paper: "p", celadon: "c", amber: "a", night: "n" };
+
   function setTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
-    document.querySelectorAll(".dot").forEach(function (b) {
+    document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t));
     });
+    var cur = document.querySelector("[data-tp-current]");
+    if (cur) cur.className = "tp-swatch " + (SWATCH[t] || "p");
     try { localStorage.setItem("wuyan-theme", t); } catch (e) {}
   }
 
-  document.querySelectorAll(".dot").forEach(function (b) {
-    b.addEventListener("click", function () { setTheme(b.dataset.themeBtn); });
-  });
+  /* 主题收敛成一个入口：点开面板选，选完收起 */
+  (function initThemePick(){
+    var pick = document.querySelector("[data-theme-pick]");
+    if (!pick) return;
+    var btn = pick.querySelector(".themepick-btn");
+    function open(on){
+      pick.classList.toggle("open", on);
+      if (btn) btn.setAttribute("aria-expanded", String(on));
+    }
+    if (btn) btn.addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      open(!pick.classList.contains("open"));
+    });
+    pick.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+      b.addEventListener("click", function(){
+        setTheme(b.dataset.themeBtn);
+        open(false);
+        /* 选完立刻收起：短暂屏蔽 hover 展开，否则鼠标还压在上面又会弹回来 */
+        pick.classList.add("closing");
+        setTimeout(function(){ pick.classList.remove("closing"); }, 700);
+        if (btn) btn.focus();
+      });
+    });
+    document.addEventListener("click", function(ev){
+      if (!pick.contains(ev.target)) open(false);
+    });
+    pick.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && pick.classList.contains("open")) { open(false); if (btn) btn.focus(); }
+    });
+  })();
 
   (function initTheme() {
     var t = null;
