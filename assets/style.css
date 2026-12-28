@@ -535,7 +535,7 @@ html[data-theme="night"] .fab-play{color:#131518}
 
 /* ================= 站点头部导航（列表 / 详情 / 凡例共用） ================= */
 .mainnav{
-  display:flex;align-items:center;gap:2px;margin-left:clamp(8px,2vw,20px);
+  display:flex;align-items:center;gap:2px;margin-left:clamp(22px,3.4vw,42px);
   min-width:0;flex:1 1 auto;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
 }
@@ -605,7 +605,7 @@ html[data-theme="night"] .fab-play{color:#131518}
   .brand-name{font-size:19px;letter-spacing:.08em}
   .top-right{gap:2px;flex:0 0 auto;margin-left:auto}
   .mainnav{
-    margin-left:2px;gap:0;flex:1 1 auto;min-width:0;
+    margin-left:9px;gap:0;flex:1 1 auto;min-width:0;
     overflow-x:auto;overflow-y:hidden;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
