@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# 站点为单页应用，内容全部在首页
+# 静态多页站：index.html / read.html / about.html

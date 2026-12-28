@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>悟言 · 读一则</title>
+<meta name="description" content="悟言的一则准则：一句话要义、为什么、一个虚构故事、怎么做、启示，可朗读。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23a63d2f'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='serif' fill='%23fff8ec'%3E悟%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<header class="read-top">
+  <a class="back" href="./index.html">‹ 返回全部准则</a>
+  <a class="brand" href="./index.html"><span class="seal">悟</span><span>悟言</span></a>
+  <div class="themes" role="group" aria-label="切换主题">
+    <button class="dot p" data-theme-btn="paper" aria-pressed="true" aria-label="素纸（浅米色）" title="素纸"></button>
+    <button class="dot c" data-theme-btn="celadon" aria-pressed="false" aria-label="青瓷（青绿）" title="青瓷"></button>
+    <button class="dot a" data-theme-btn="amber" aria-pressed="false" aria-label="暖棕（褐黄）" title="暖棕"></button>
+    <button class="dot n" data-theme-btn="night" aria-pressed="false" aria-label="夜读（深色）" title="夜读"></button>
+  </div>
+</header>
+
+<main class="read-wrap" id="read"></main>
+
+<script src="./data.js"></script>
+<script src="./assets/wuyan.js"></script>
+<script>
+/* =========================================================
+   详情页：一页一则，独立地址 read.html?no=<序号>
+   朗读：浏览器自带语音合成，分段读、逐段高亮、可连播到下一则
+   ========================================================= */
+(function(){
+  var params = new URLSearchParams(location.search);
+  var e = WY.byNo(params.get("no")) || WY.byNo(1);
+  var prev = WY.ENTRIES[e.no - 2];
+  var next = WY.ENTRIES[e.no];
+  var read = document.getElementById("read");
+
+  document.title = e.title + " · 悟言";
+  var desc = document.querySelector('meta[name="description"]');
+  if(desc) desc.setAttribute("content", e.gist);
+
+  read.innerHTML =
+    '<p class="read-kicker"><b>' + e.catName + '</b> ／ ' + WY.sceneNames(e).join(" · ") + ' ／ 第 ' + e.no + ' 则</p>'
+    + '<h1 class="read-title">' + e.title + '</h1>'
+    + '<p class="read-gist">' + e.gist + '</p>'
+    + '<div class="blk"><h4>为什么</h4><p>' + e.explain + '</p></div>'
+    + '<div class="story"><p>' + e.story + '</p></div>'
+    + '<div class="blk todo"><h4>怎么做</h4><ol>' + e.todo.map(function(t){
+        return '<li>' + t + '</li>';
+      }).join("") + '</ol></div>'
+    + '<div class="lesson"><span>启示</span><p>' + e.lesson + '</p></div>'
+    + '<div class="read-tools">'
+    + '<button class="tool" id="copyLink">复制这一则的链接</button>'
+    + '<button class="tool" id="again">再读一则</button>'
+    + '</div>'
+    + '<nav class="read-nav">'
+    + (prev ? '<a href="./read.html?no=' + prev.no + '"><i>上一则</i><b>' + prev.title + '</b></a>' : '<span></span>')
+    + (next ? '<a class="nx" href="./read.html?no=' + next.no + '"><i>下一则</i><b>' + next.title + '</b></a>' : '<span></span>')
+    + '</nav>'
+    + (window.speechSynthesis ? voiceBar() : '');
+
+  function voiceBar(){
+    return '<div class="voice" id="voice">'
+      + '<button class="vplay" id="vPlay">▶ 朗读</button>'
+      + '<button class="vbtn" id="vStop">停止</button>'
+      + '<button class="vbtn" id="vRate">1.0×</button>'
+      + '<button class="vbtn" id="vAuto" aria-pressed="true">连播</button>'
+      + '<span class="vstat" id="vStat">共 ' + segCount() + ' 段</span>'
+      + '</div>';
+  }
+  function segCount(){
+    return read.querySelectorAll('.read-title, .read-gist, .blk:not(.todo) p, .story p, .todo li, .lesson p').length;
+  }
+
+  /* ---- 复制 / 换一则 ---- */
+  document.getElementById("copyLink").addEventListener("click", function(ev){
+    var btn = ev.currentTarget;
+    var url = location.origin + location.pathname + location.search;
+    var done = function(){
+      var t = btn.textContent;
+      btn.textContent = "已复制";
+      setTimeout(function(){ btn.textContent = t; }, 1400);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, done);
+    }else{
+      var ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(err){}
+      document.body.removeChild(ta); done();
+    }
+  });
+  document.getElementById("again").addEventListener("click", function(){
+    var pick = e.no;
+    while(pick === e.no && WY.ENTRIES.length > 1){ pick = 1 + Math.floor(Math.random() * WY.ENTRIES.length); }
+    location.href = "./read.html?no=" + pick;
+  });
+
+  /* ---- 键盘：← 上一则 / → 下一则 ---- */
+  document.addEventListener("keydown", function(ev){
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if(ev.key === "ArrowLeft" && prev) location.href = "./read.html?no=" + prev.no;
+    if(ev.key === "ArrowRight" && next) location.href = "./read.html?no=" + next.no;
+  });
+
+  /* ================= 朗读 ================= */
+  if(!window.speechSynthesis) return;
+
+  var V = {
+    segs: [], i: 0, playing: false, paused: false, token: 0,
+    rate: parseFloat(localStorage.getItem("wuyan-rate") || "1") || 1,
+    auto: localStorage.getItem("wuyan-auto") !== "0",
+    voice: null
+  };
+  var RATES = [0.9, 1, 1.15, 1.3];
+  function rateLabel(){ return (V.rate === 1 ? "1.0" : String(V.rate)) + "×"; }
+
+  var vPlay = document.getElementById("vPlay");
+  var vStop = document.getElementById("vStop");
+  var vRate = document.getElementById("vRate");
+  var vAuto = document.getElementById("vAuto");
+  var vStat = document.getElementById("vStat");
+
+  function pickVoice(){
+    var vs = window.speechSynthesis.getVoices() || [];
+    V.voice = vs.filter(function(v){ return /^zh[-_]CN/i.test(v.lang); })[0]
+      || vs.filter(function(v){ return /^zh/i.test(v.lang); })[0] || null;
+  }
+  pickVoice();
+  if(window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", pickVoice);
+  else window.speechSynthesis.onvoiceschanged = pickVoice;
+
+  function collect(){
+    V.segs = [].slice.call(read.querySelectorAll('.read-title, .read-gist, .blk:not(.todo) p, .story p, .todo li, .lesson p'));
+    /* 启示前面补一个词，避免只读一句没头没尾的话 */
+    V.segs.forEach(function(n){
+      if(n.parentNode && n.parentNode.classList && n.parentNode.classList.contains("lesson")){
+        if(!n.dataset.prefixed){ n.dataset.prefixed = "1"; }
+      }
+    });
+    return V.segs;
+  }
+
+  function paint(){
+    V.segs.forEach(function(n, k){ n.classList.toggle("speaking", k === V.i && (V.playing || V.paused)); });
+    if(V.segs[V.i] && V.playing) V.segs[V.i].scrollIntoView({block:"center", behavior:"smooth"});
+    vStat.textContent = V.segs.length ? (V.i + 1) + " / " + V.segs.length : "";
+    vPlay.textContent = V.paused ? "▶ 继续" : (V.playing ? "⏸ 暂停" : "▶ 朗读");
+  }
+
+  function stop(){
+    V.token++; V.playing = false; V.paused = false;
+    try{ window.speechSynthesis.cancel(); }catch(err){}
+    paint();
+  }
+
+  function speakAt(i){
+    if(i >= V.segs.length){ finish(); return; }
+    V.i = i; V.playing = true; V.paused = false;
+    var node = V.segs[i];
+    var text = (node.parentNode && node.parentNode.classList && node.parentNode.classList.contains("lesson") ? "启示。" : "")
+      + node.textContent.trim();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = V.rate;
+    if(V.voice) u.voice = V.voice;
+    var my = ++V.token;
+    u.onend = function(){
+      if(my !== V.token || !V.playing || V.paused) return;
+      speakAt(i + 1);
+    };
+    u.onerror = function(){ if(my === V.token){ V.playing = false; paint(); } };
+    window.speechSynthesis.speak(u);
+    paint();
+  }
+
+  function finish(){
+    V.playing = false;
+    V.segs.forEach(function(n){ n.classList.remove("speaking"); });
+    if(V.auto && next){
+      location.href = "./read.html?no=" + next.no + "&play=1";
+      return;
+    }
+    paint();
+    vStat.textContent = "读完";
+  }
+
+  vPlay.addEventListener("click", function(){
+    if(!V.segs.length) collect();
+    if(V.playing && !V.paused){                       // 暂停：cancel 后记住位置，兼容移动端
+      V.token++; V.playing = false; V.paused = true;
+      try{ window.speechSynthesis.cancel(); }catch(err){}
+      paint(); return;
+    }
+    if(V.paused){ V.paused = false; speakAt(V.i); return; }
+    speakAt(0);
+  });
+  vStop.addEventListener("click", function(){ stop(); V.i = 0; vStat.textContent = "共 " + V.segs.length + " 段"; });
+  vRate.addEventListener("click", function(){
+    var k = RATES.indexOf(V.rate); k = (k + 1) % RATES.length;
+    V.rate = RATES[k];
+    vRate.textContent = rateLabel();
+    try{ localStorage.setItem("wuyan-rate", String(V.rate)); }catch(err){}
+    if(V.playing && !V.paused) speakAt(V.i);          // 换速重读当前段
+  });
+  vAuto.addEventListener("click", function(){
+    V.auto = !V.auto;
+    vAuto.setAttribute("aria-pressed", String(V.auto));
+    try{ localStorage.setItem("wuyan-auto", V.auto ? "1" : "0"); }catch(err){}
+  });
+
+  /* 初始化状态 */
+  vRate.textContent = rateLabel();
+  vAuto.setAttribute("aria-pressed", String(V.auto));
+  collect();
+  paint();
+  vStat.textContent = "共 " + V.segs.length + " 段";
+
+  /* 从上一则连播过来时自动开始 */
+  if(params.get("play") === "1"){
+    setTimeout(function(){ speakAt(0); }, 120);
+  }
+})();
+</script>
+</body>
+</html>

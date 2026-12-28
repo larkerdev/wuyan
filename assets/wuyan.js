@@ -1,0 +1,64 @@
+/* 悟言 · 共享层：数据整理 + 主题切换（列表页与详情页共用） */
+(function () {
+  var D = window.WUYAN_DATA || {};
+  var CATS = D.CATS || [];
+  var ENTRIES = D.ENTRIES || [];
+  var SCENES = D.SCENES || [];
+  var SCENE_OF = D.SCENE_OF || {};
+  var TODO_OF = D.TODO_OF || {};
+
+  var SCENE_NAME = {};
+  SCENES.forEach(function (s) { SCENE_NAME[s.id] = s.name; });
+
+  /* 补齐编号、分类名、场景与做法（都以标题为键，改标题要同步改 data.js 里的 SCENE_OF / TODO_OF） */
+  ENTRIES.forEach(function (e, i) {
+    e.no = i + 1;
+    e.pad = String(i + 1).padStart(2, "0");
+    e.catName = (CATS.filter(function (c) { return c.id === e.cat; })[0] || {}).name || "";
+    e.scenes = (SCENE_OF[e.title] || []).slice();
+    e.todo = TODO_OF[e.title] || [];
+  });
+
+  function sceneNames(e) {
+    return e.scenes.map(function (id) { return SCENE_NAME[id] || ""; }).filter(Boolean);
+  }
+
+  function hay(e) {
+    return e.title + e.gist + e.explain + e.story + e.lesson + e.catName
+      + sceneNames(e).join("") + e.scenes.join("");
+  }
+
+  function byNo(no) {
+    var n = Number(no);
+    return ENTRIES.filter(function (x) { return x.no === n; })[0] || null;
+  }
+
+  /* ================= 主题 ================= */
+  var THEMES = ["paper", "celadon", "amber", "night"];
+
+  function setTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    document.querySelectorAll(".dot").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.themeBtn === t));
+    });
+    try { localStorage.setItem("wuyan-theme", t); } catch (e) {}
+  }
+
+  document.querySelectorAll(".dot").forEach(function (b) {
+    b.addEventListener("click", function () { setTheme(b.dataset.themeBtn); });
+  });
+
+  (function initTheme() {
+    var t = null;
+    try { t = localStorage.getItem("wuyan-theme"); } catch (e) {}
+    if (!t || THEMES.indexOf(t) < 0) {
+      t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "night" : "paper";
+    }
+    setTheme(t);
+  })();
+
+  window.WY = {
+    CATS: CATS, ENTRIES: ENTRIES, SCENES: SCENES, SCENE_NAME: SCENE_NAME,
+    sceneNames: sceneNames, hay: hay, byNo: byNo, setTheme: setTheme
+  };
+})();
