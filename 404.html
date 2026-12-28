@@ -19,6 +19,9 @@
          display:grid; place-items:center; font-family:var(--serif); font-size:24px; }
   h1{ font-family:var(--serif); font-size:20px; margin:0 0 8px; font-weight:600; letter-spacing:.06em; }
   p{ color:var(--muted); font-size:14px; line-height:1.8; margin:0 0 20px; }
+  .sub{ margin:0 0 18px; display:flex; gap:14px; justify-content:center; }
+  .sub a{ background:none; color:var(--muted); padding:0; border-bottom:1px solid var(--line); border-radius:0; font-size:13px; }
+  .sub a:hover{ color:var(--accent); border-color:var(--accent); }
   a{ display:inline-block; text-decoration:none; color:#fff8ec; background:var(--accent); border-radius:999px;
      padding:9px 20px; font-size:14px; }
 </style>
@@ -27,7 +30,8 @@
   <div class="card">
     <div class="seal" aria-hidden="true">悟</div>
     <h1>这一页不在</h1>
-    <p>悟言只有一个页面，你要找的那一则，在首页里。</p>
+    <p>地址可能拼错了，或者这一页已经挪位置。可以回首页重新挑一条，也可以直接看全部 50 则。</p>
+    <p class="sub"><a id="all" href="/all.html">全部 50 则</a><a id="about" href="/about.html">凡例</a></p>
     <a id="home" href="/">回首页</a>
     <script>
       /* GitHub Pages 项目站带 /<repo>/ 前缀，自定义域名则没有；按首段判断 */
@@ -35,6 +39,8 @@
         var seg = location.pathname.split('/').filter(Boolean);
         var base = (seg[0] === 'wuyan') ? '/wuyan/' : '/';
         document.getElementById('home').setAttribute('href', base);
+        document.getElementById('all').setAttribute('href', base + 'all.html');
+        document.getElementById('about').setAttribute('href', base + 'about.html');
       })();
     </script>
   </div>

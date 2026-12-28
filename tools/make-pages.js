@@ -69,8 +69,36 @@ function head(o) {
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
-<body data-root="${root}">
+<body data-root="${root}"${o.bodyAttrs || ""}>
 `;
+}
+
+/* ---------- 头部三组子菜单（性质 / 场景 / 阶段） ---------- */
+function navMenus(root, active){
+  const conf = [
+    { id: "cat",   label: "性质",   short: "性质", file: "cats.html",   dir: "cat",   src: CATS },
+    { id: "scene", label: "场景",   short: "场景", file: "scenes.html", dir: "scene", src: SCENES },
+    { id: "stage", label: "年龄段", short: "年龄", file: "stages.html", dir: "stage", src: STAGES }
+  ];
+  const member = (id, c) => id === "cat" ? c.id : (id === "scene"
+      ? (c.id) : c.id);
+  return conf.map(g => {
+    const on = active === g.id ? " on" : "";
+    const items = g.src.map(c => {
+      const n = ENTRIES.filter(e => g.id === "cat" ? e.cat === c.id
+        : g.id === "scene" ? e.scenes.includes(c.id) : e.stages.includes(c.id)).length;
+      return `<a role="menuitem" href="${root}${g.dir}/${c.id}.html">${esc(c.name)}<span class="n">${n}</span></a>`;
+    }).join("");
+    return `    <div class="navdrop" data-drop>
+      <button class="navdrop-btn${on}" type="button" aria-expanded="false" aria-controls="drop-${g.id}">
+        <span class="lg">${g.label}</span><span class="sm">${g.short}</span><i class="caret" aria-hidden="true"></i>
+      </button>
+      <div class="navdrop-menu" id="drop-${g.id}" role="menu">
+        <a class="dm-all" role="menuitem" href="${root}${g.file}">${g.id === "cat" ? "七类性质" : g.id === "scene" ? "七类场景" : "五个人生阶段"} 总览</a>
+        ${items}
+      </div>
+    </div>`;
+  }).join("\n");
 }
 
 function header(root, active) {
@@ -85,8 +113,9 @@ function header(root, active) {
     </span>
   </a>
   <nav class="mainnav" aria-label="站点导航">
-    <a href="${root}all.html"${onAll}>全部准则</a>
-    <a href="${root}about.html"${onAbout}>凡例</a>
+    <a href="${root}all.html"${onAll}><span class="lg">全部准则</span><span class="sm">全部</span></a>
+${navMenus(root, active)}
+    <a href="${root}about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>
   <div class="top-right">
     <button class="search-toggle" id="searchToggle" aria-label="搜索准则" aria-expanded="false" aria-controls="searchBox">
@@ -151,7 +180,7 @@ function catPage(axisId, g, idx) {
     `<a class="chip${c.id === g.id ? " on" : ""}" href="${root}${ax.dir}/${c.id}.html">${esc(c.name)}<span class="n">${groupEntries(axisId, c).length}</span></a>`
   ).join("");
 
-  return head({ title, desc, path: pagePath, root }) + header(root, "all") + `
+  return head({ title, desc, path: pagePath, root }) + header(root, axisId) + `
 <main class="page">
   <nav class="crumb" aria-label="位置">
     <a href="${root}index.html">悟言</a><span>/</span><a href="${root}${ax.file}">${ax.label}</a><span>/</span><em>${esc(g.name)}</em>
@@ -203,7 +232,7 @@ function axisPage(axisId) {
     title: `${ax.label} · ${ax.name} · 悟言`,
     desc: `${ax.lede} 共 ${ax.src.length} ${ax.one.replace("类", "类").replace("个", "个")}、${ENTRIES.length} 则准则。`,
     path: ax.file, root
-  }) + header(root, "all") + `
+  }) + header(root, axisId) + `
 <main class="page">
   <nav class="crumb" aria-label="位置">
     <a href="./index.html">悟言</a><span>/</span><a href="./all.html">全部准则</a><span>/</span><em>${ax.label}</em>
@@ -306,7 +335,7 @@ function allPage() {
   const title = `全部准则 · ${ENTRIES.length} 则 · 悟言`;
   const desc = `悟言全部 ${ENTRIES.length} 则的清单，按性质分七类，可搜索标题、要义、故事与做法。`;
 
-  return head({ title, desc, path: "all.html", root }) + header(root, "all") + `
+  return head({ title, desc, path: "all.html", root, bodyAttrs: ' data-search="inline"' }) + header(root, "all") + `
 <main class="page">
   <header class="axis-hero tight">
     <p class="eyebrow">全部准则</p>
@@ -391,6 +420,26 @@ ${urls.map(u => `  <url><loc>${SITE}/${u.replace(/&/g, "&amp;")}</loc><lastmod>$
 `;
 }
 
+/* ---------- 把手写页（详情 / 凡例 / 404）的头部导航刷成同一套 ---------- */
+function patchHandNav(){
+  const map = { "detail.html": "all", "about.html": "about", "404.html": "" };
+  Object.keys(map).forEach(f => {
+    const file = path.join(ROOT, f);
+    if (!fs.existsSync(file)) return;
+    const html = fs.readFileSync(file, "utf8");
+    const active = map[f];
+    const onAll = active === "all" ? ' class="on" aria-current="page"' : "";
+    const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
+    const nav = `<nav class="mainnav" aria-label="站点导航">
+    <a href="./all.html"${onAll}><span class="lg">全部准则</span><span class="sm">全部</span></a>
+${navMenus("./", active)}
+    <a href="./about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
+  </nav>`;
+    const next = html.replace(/<nav class="mainnav"[\s\S]*?<\/nav>/, nav);
+    if (next !== html) { fs.writeFileSync(file, next); console.log("nav patched:", f); }
+  });
+}
+
 /* ---------- 落盘 ---------- */
 function write(rel, html) {
   const p = path.join(ROOT, rel);
@@ -406,6 +455,7 @@ AXES.forEach(a => {
   a.src.forEach((g, i) => write(`${a.dir}/${g.id}.html`, catPage(a.id, g, i)));
 });
 write("sitemap.xml", sitemap());
+patchHandNav();
 
 const count = 2 + AXES.length + CATS.length + SCENES.length + STAGES.length;
 console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页 detail.html 不生成）`);

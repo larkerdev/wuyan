@@ -2,7 +2,7 @@
 
 一个可以随手翻的为人处世准则站。50 则，性质轴七类、场景轴七类、阶段轴五段，每则配一个虚构故事和 2～3 条可执行动作。
 
-纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。站点按页拆开：首页（index.html）→ 全部准则（all.html）→ 三个视角总览（cats / scenes / stages.html）→ 19 个分类页（cat/ scene/ stage/ 各一页一类）→ 详情（detail.html?no=12）。所有页面共用一套吸顶站点头部（logo + 站名 + 站点级导航「全部准则 / 凡例」+ 搜索 + 主题），分类导航一律留在正文；`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
+纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。站点按页拆开：首页（index.html）→ 全部准则（all.html）→ 三个视角总览（cats / scenes / stages.html）→ 19 个分类页（cat/ scene/ stage/ 各一页一类）→ 详情（detail.html?no=12）。所有页面共用一套吸顶站点头部（logo + 站名 + 导航「全部准则 ｜ 性质 ▾ ｜ 场景 ▾ ｜ 年龄段 ▾ ｜ 凡例」+ 搜索 + 主题），三个下拉里首项是视角总览、其余是各分类页（带条数）；`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
 
 ## 目录
 
@@ -21,7 +21,7 @@
 ├── about.html           凡例页
 ├── assets/
 │   ├── style.css        全站共用样式（含分类页、视角总览、浮动朗读按钮与段落高亮）
-│   └── wuyan.js         共享层：数据整理 + 主题切换 + 头部搜索跳转
+│   └── wuyan.js         共享层：数据整理 + 主题切换 + 头部搜索跳转 + 头部子菜单展开
 ├── data.js              数据层：分类、50 则条目、场景与阶段标签、怎么做（唯一内容源）
 ├── tools/make-pages.js  页面生成器：读 data.js，产出首页 / 全部 / 三总览 / 19 分类页 / sitemap（Node 内置模块，无依赖）
 ├── 404.html             找不到页面时的兜底页，带「回首页」
@@ -48,7 +48,7 @@
 node tools/make-pages.js      # 产出 24 个页面 + sitemap.xml
 ```
 
-编号、条数、分类计数、搜索、分类页数量与 sitemap 都由数据自动算。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
+编号、条数、分类计数、搜索、分类页数量、头部三个下拉菜单与 sitemap 都由数据自动算；详情 / 凡例 / 404 三张手写页的 `<nav class="mainnav">` 也会在每次生成时被同一份菜单覆盖，不用手改。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
 
 ## 发布
 

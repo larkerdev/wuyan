@@ -89,10 +89,53 @@
     /* 详情页、凡例页、分类页：回车带着关键词回「全部准则」搜 */
     q.addEventListener("keydown", function(ev){
       if(ev.key !== "Enter") return;
-      if(document.body.classList.contains("is-index")) return;
+      /* 首页与「全部准则」自己处理搜索（后者在本页过滤），只有别的页才跳过去 */
+      if(document.body.dataset.search === "inline") return;
       var kw = q.value.trim();
       var root = document.body.dataset.root || "./";
       location.href = root + "all.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
+    });
+  })();
+
+
+  /* ================= 头部子菜单（性质 / 场景 / 年龄段） ================= */
+  (function initNavDrop(){
+    var drops = Array.prototype.slice.call(document.querySelectorAll("[data-drop]"));
+    if(!drops.length) return;
+    function close(except){
+      drops.forEach(function(d){
+        if(d === except) return;
+        d.classList.remove("open");
+        var b = d.querySelector(".navdrop-btn");
+        if(b) b.setAttribute("aria-expanded","false");
+      });
+    }
+    drops.forEach(function(d){
+      var b = d.querySelector(".navdrop-btn");
+      if(!b) return;
+      b.addEventListener("click", function(ev){
+        ev.preventDefault();
+        var on = !d.classList.contains("open");
+        close(d);
+        d.classList.toggle("open", on);
+        b.setAttribute("aria-expanded", String(on));
+      });
+      /* 键盘：打开后 Esc 收起，回到按钮 */
+      d.addEventListener("keydown", function(ev){
+        if(ev.key === "Escape" && d.classList.contains("open")){
+          d.classList.remove("open");
+          b.setAttribute("aria-expanded","false");
+          b.focus();
+        }
+      });
+    });
+    document.addEventListener("click", function(ev){
+      drops.forEach(function(d){
+        if(d.contains(ev.target)) return;
+        d.classList.remove("open");
+        var b = d.querySelector(".navdrop-btn");
+        if(b) b.setAttribute("aria-expanded","false");
+      });
     });
   })();
 
