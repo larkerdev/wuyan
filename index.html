@@ -19,7 +19,13 @@
       <span class="brand-sub">为人处世 · 四十二则与故事</span>
     </span>
   </a>
-  <div class="top-right">
+    <nav class="mainnav" aria-label="站点导航">
+    <a href="./index.html" class="on">全部准则</a>
+    <a href="./index.html?axis=cat">按性质</a>
+    <a href="./index.html?axis=scene">按场景</a>
+    <a href="./about.html">凡例</a>
+  </nav>
+<div class="top-right">
     <button class="search-toggle" id="searchToggle" aria-label="搜索准则" aria-expanded="false" aria-controls="searchBox">
       <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </button>
@@ -84,7 +90,7 @@ var sceneNames = WY.sceneNames, hay = WY.hay;
 var rail = document.getElementById("rail");
 var content = document.getElementById("content");
 var emptyEl = document.getElementById("empty");
-var axis = "cat";
+var axis = new URLSearchParams(location.search).get("axis") === "scene" ? "scene" : "cat";
 var railKw = "";
 
 function groupCount(c){
@@ -212,6 +218,11 @@ document.addEventListener("click", function(ev){
 document.getElementById("statCats").textContent = CATS.length;
 document.getElementById("statScenes").textContent = SCENES.length;
 document.getElementById("statEntries").textContent = ENTRIES.length;
+
+/* 头部导航「按性质 / 按场景」可带 ?axis= 直接落到对应视角 */
+document.querySelectorAll(".seg button").forEach(function(x){
+  x.classList.toggle("on", x.dataset.axis === axis);
+});
 
 renderRail();
 renderList("");
