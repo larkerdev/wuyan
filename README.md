@@ -17,7 +17,7 @@
 ├── docs/                四份独立文档，各管一件事（不参与发布，只是仓库里的档案）
 │   ├── 需求文档.md      要建什么：信息架构、页面结构、交互与数据规范、内容与视觉规范
 │   ├── 创作记录.md      怎么做的：需求起点、七步创作路线、方法与卡点、自媒体（小红书）文案素材、42 条清单
-│   ├── 变更记录.md      改了什么：版本节奏、CR-01～CR-15 变更清单与详情、待处理项
+│   ├── 变更记录.md      改了什么：版本节奏、CR-01～CR-18 变更清单与详情、待处理项
 │   └── 评审记录.md      问题在哪：三轮评审的 P0/P1/P2 清单与处理状态
 └── README.md
 ```
@@ -30,17 +30,20 @@
 
 ## 发布
 
-### GitHub Pages（主）
+### GitHub Pages（主，已上线）
 
-1. 仓库根目录放 `index.html` + `data.js`（本目录结构已就绪），默认分支设为 `main`。
-2. 仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `main`，目录 `/ (root)`。
-3. 绑定自有域名时，根目录加 `CNAME`（内容只写域名，如 `wuyan.example.com`），再在 DNS 加 CNAME 记录指向 `<用户名>.github.io`。
+- 仓库：https://github.com/larkerdev/wuyan （归属 larkerdev，`main` 分支，发布源 `/ (root)`）
+- 站点：https://larkerdev.github.io/wuyan/
+- 协作：penship2026 以 collaborator（Write）身份加入，推送需先接受邀请
+
+推送（仓库内已配 larkerdev 令牌，凭据存在 `.git/` 内，不进提交）：
 
 ```bash
-git init && git add . && git commit -m "悟言：init"
-git remote add origin git@github.com:<用户名>/<仓库名>.git
-git push -u origin main
+git add -A && git commit -m "改了什么"
+git push origin main
 ```
+
+绑定自有域名：根目录加 `CNAME`（只写域名，如 `wuyan.example.com`），DNS 加 CNAME 指向 `larkerdev.github.io`。
 
 ### 豆包云应用（备用预览入口）
 
@@ -54,7 +57,7 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17mtsjaq40j
 
 飞书云盘「想法创意 / 悟言」：https://my.feishu.cn/drive/folder/NG7FfRXZrlCYOjdgILDcBRfh6Fc
 
-云盘与本地同构（根目录：`index.html` 以发布应用形式在线、`data.js`、`部署说明.md`；`docs/` 四份文档；`README.md`）。
+云盘与本地同构：根目录为 `data.js` + `README.md`（网页本体以发布应用形式在线，源文件在 GitHub 仓库）；`docs/` 为四份文档。
 
 ## 本地预览
 
