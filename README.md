@@ -2,7 +2,7 @@
 
 一个可以随手翻的为人处世准则站。50 则，性质轴七类、场景轴七类、阶段轴五段，每则配一个虚构故事和 2～3 条可执行动作。
 
-纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。站点按页拆开：首页（index.html）→ 全部准则（all.html）→ 三个视角总览（cats / scenes / stages.html）→ 19 个分类页（cat/ scene/ stage/ 各一页一类）→ 详情（detail.html?no=12）。所有页面共用一套吸顶站点头部（logo + 站名 + 导航「首页 ｜ 分类▾ ｜ 在读 ｜ 推荐 ｜ 凡例」+ 搜索 + 一个主题入口），三个下拉里首项是视角总览、其余是各分类页（带条数）；`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
+纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。站点按页拆开：首页（index.html）→ 全部准则（all.html）→ 三个视角总览（cats / scenes / stages.html）→ 19 个分类页（cat/ scene/ stage/ 各一页一类）→ 详情（detail.html?no=12）。所有页面共用一套吸顶站点头部（logo + 站名 + 导航「首页 ｜ 分类▾ ｜ 在读 ｜ 推荐 ｜ 关于」+ 搜索 + 一个主题入口），「分类」点开是两级菜单：左栏选角度（性质 / 场景 / 年龄），右栏是该角度下的分类（首行总览 + 各类带条数）；`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
 
 ## 目录
 
@@ -18,7 +18,7 @@
 ├── stage/               分类页 ×5（school / college / career / family / elder）
 ├── sitemap.xml          全站收录清单（26 个页面 + 50 条详情 URL，由生成器产出）
 ├── detail.html          详情页：detail.html?no=12 一页一则，顶部吸顶导航 + 右下角浮动朗读按钮（含进度环与设置条）
-├── about.html           凡例页
+├── about.html           关于页
 ├── assets/
 │   ├── style.css        全站共用样式（含分类页、视角总览、浮动朗读按钮与段落高亮）
 │   └── wuyan.js         共享层：数据整理 + 主题切换（单入口面板）+ 头部搜索跳转 + 子菜单展开
@@ -48,7 +48,7 @@
 node tools/make-pages.js      # 产出 24 个页面 + sitemap.xml
 ```
 
-编号、条数、分类计数、搜索、分类页数量、头部三个下拉菜单与 sitemap 都由数据自动算；详情 / 凡例 / 404 三张手写页的 `<nav class="mainnav">` 也会在每次生成时被同一份菜单覆盖，不用手改。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
+编号、条数、分类计数、搜索、分类页数量、头部三个下拉菜单与 sitemap 都由数据自动算；详情 / 关于 / 404 三张手写页的 `<nav class="mainnav">` 也会在每次生成时被同一份菜单覆盖，不用手改。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
 
 ## 发布
 

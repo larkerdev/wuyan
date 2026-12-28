@@ -153,7 +153,7 @@ function header(root, active) {
 ${navMenus(root, active)}
     <a href="${root}reading.html"${onRead}><span class="lg">在读</span><span class="sm">在读</span></a>
     <a href="${root}recommend.html"${onPlan}><span class="lg">推荐</span><span class="sm">推荐</span></a>
-    <a href="${root}about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
+    <a href="${root}about.html"${onAbout}><span class="lg">关于</span><span class="sm">关于</span></a>
   </nav>
   <div class="top-right">
     <button class="search-toggle" id="searchToggle" aria-label="搜索准则" aria-expanded="false" aria-controls="searchBox">
@@ -172,7 +172,7 @@ ${navMenus(root, active)}
 function footer(root) {
   return `<footer class="foot">
   <div class="fseal"><i>悟</i>悟言</div>
-  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="${root}about.html" class="foot-link">凡例</a> · <a href="${root}all.html" class="foot-link">全部 ${ENTRIES.length} 则</a></div>
+  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="${root}about.html" class="foot-link">关于</a> · <a href="${root}all.html" class="foot-link">全部 ${ENTRIES.length} 则</a></div>
 </footer>
 `;
 }
