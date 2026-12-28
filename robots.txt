@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# 静态多页站：index.html / read.html / about.html
+# 静态多页站：index.html / detail.html / about.html

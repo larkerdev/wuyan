@@ -76,7 +76,7 @@
 <script>
 /* =========================================================
    列表页：侧栏、分组列表、视角切换、搜索
-   详情是独立页面 read.html，这里只做跳转
+   详情是独立页面 detail.html，这里只做跳转
    ========================================================= */
 var CATS = WY.CATS, ENTRIES = WY.ENTRIES, SCENES = WY.SCENES;
 var sceneNames = WY.sceneNames, hay = WY.hay;
@@ -126,7 +126,7 @@ function renderList(keyword){
       + list.map(function(e, i){
           var tags = (axis === "scene" ? '<span class="tg tg-cat">' + e.catName + '</span>' : '')
             + sceneNames(e).map(function(n){ return '<span class="tg">' + n + '</span>'; }).join("");
-          return '<a class="entry" href="./read.html?no=' + e.no + '">'
+          return '<a class="entry" href="./detail.html?no=' + e.no + '">'
             + '<span class="idx">' + String(i + 1).padStart(2,"0") + '</span>'
             + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p>'
             + '<span class="tgs">' + tags + '</span></span>'
@@ -179,7 +179,7 @@ document.querySelectorAll(".seg button").forEach(function(b){
 /* 随便读一则 */
 document.getElementById("lucky").addEventListener("click", function(){
   var e = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
-  location.href = "./read.html?no=" + e.no;
+  location.href = "./detail.html?no=" + e.no;
 });
 
 /* 搜索 */
