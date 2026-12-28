@@ -542,7 +542,7 @@ html[data-theme="night"] .fab-play{color:#131518}
 .mainnav::-webkit-scrollbar{display:none}
 .mainnav a{
   position:relative;padding:6px 11px;border-radius:6px;
-  font-size:13.5px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;transition:.2s;
+  font-size:14px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;transition:.2s;
 }
 .mainnav a:hover{color:var(--accent);background:color-mix(in srgb, var(--accent-soft) 60%, transparent)}
 .mainnav a.on{color:var(--ink);font-weight:500}
@@ -559,7 +559,7 @@ html[data-theme="night"] .fab-play{color:#131518}
   display:inline-flex;align-items:center;gap:5px;
   border:0;background:none;cursor:pointer;
   padding:6px 11px;border-radius:6px;font-family:inherit;
-  font-size:13.5px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;transition:.2s;
+  font-size:14px;letter-spacing:.08em;color:var(--muted);white-space:nowrap;transition:.2s;
 }
 .navdrop-btn:hover{color:var(--accent);background:color-mix(in srgb, var(--accent-soft) 60%, transparent)}
 .navdrop-btn .caret{
@@ -601,8 +601,8 @@ html[data-theme="night"] .fab-play{color:#131518}
   /* 头部收紧：间距压小、永不换行，导航可在剩余宽度里横向滑动 */
   .top{padding:8px 10px;gap:4px;flex-wrap:nowrap;min-width:0}
   .brand{gap:6px;flex:0 0 auto}
-  .seal{width:28px;height:28px;font-size:18px;border-radius:7px}
-  .brand-name{font-size:16px;letter-spacing:.06em}
+  .seal{width:26px;height:26px;font-size:17px;border-radius:6px}
+  .brand-name{font-size:19px;letter-spacing:.08em}
   .top-right{gap:2px;flex:0 0 auto;margin-left:auto}
   .mainnav{
     margin-left:2px;gap:0;flex:1 1 auto;min-width:0;
@@ -610,7 +610,7 @@ html[data-theme="night"] .fab-play{color:#131518}
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
   }
   .mainnav::-webkit-scrollbar{display:none}
-  .mainnav a{padding:5px 4px;font-size:12px;letter-spacing:0}
+  .mainnav a{padding:5px 3px;font-size:13px;letter-spacing:0}
   .mainnav a.on::after{left:6px;right:6px}
   .mainnav .lg{display:none}
   .mainnav .sm{display:inline}
@@ -618,7 +618,7 @@ html[data-theme="night"] .fab-play{color:#131518}
   .themepick{margin-left:0}
   .themepick-btn{width:26px;height:26px}
   .themepick-btn .tp-swatch{width:16px;height:16px;flex:0 0 16px}
-  .navdrop-btn{padding:5px 4px;font-size:12px;letter-spacing:0;gap:2px}
+  .navdrop-btn{padding:5px 3px;font-size:13px;letter-spacing:0;gap:2px}
   .navdrop-btn.on::after{left:5px;right:5px}
   .navdrop-btn .caret{border-left-width:3px;border-right-width:3px;border-top-width:4px}
   /* 手机：下拉面板贴到头部下沿，两列，避免超出屏幕 */
