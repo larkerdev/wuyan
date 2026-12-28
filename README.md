@@ -72,7 +72,13 @@ git add -A && git commit -m "改了什么"
 git push origin main
 ```
 
-自有域名：根目录 `CNAME` 内容是 `wuyan.ximyan.com`；域名侧加一条 `CNAME` 记录 `wuyan` → `larkerdev.github.io`（不要用 A 记录指向 GitHub IP，CNAME 才能在 GitHub 换 IP 时自动跟随）。证书由 GitHub Pages 自动签发（Let's Encrypt），在仓库 Settings → Pages 勾 `Enforce HTTPS`。换域名时只需改生成器顶部的 `SITE` 常量（`HOST` 自动派生）、`CNAME`、`robots.txt`，再 `node tools/make-pages.js`。
+自有域名（已生效）：根目录 `CNAME` 内容是 `wuyan.ximyan.com`，DNS 侧已把 `wuyan` 指向 GitHub Pages（解析落在 185.199.108～111.153 这一组，与 `larkerdev.github.io` 同池）。证书由 GitHub Pages 自动签发（Let's Encrypt）。**`Enforce HTTPS` 需在仓库 Settings → Pages 手动勾选一次**——GitHub API 的 `PUT/POST /repos/{owner}/{repo}/pages` 对现有 PAT 返回 404 / 409（缺 Pages 写权限），脚本改不了；不勾也能用 https 访问，只是 `http://` 不会自动跳转。换域名时只需改生成器顶部的 `SITE` 常量（`HOST` 自动派生）、`CNAME`、`robots.txt`，再 `node tools/make-pages.js`。
+
+自查一条命令（改了域名或怀疑没生效时）：
+
+```bash
+curl -sI https://wuyan.ximyan.com/ | head -3   # 只看状态码；301/200 都算通，503 多半是中间代理
+```
 
 ### 豆包云应用（备用预览入口）
 
