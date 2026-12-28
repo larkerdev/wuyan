@@ -2,21 +2,30 @@
 
 一个可以随手翻的为人处世准则站。50 则，性质轴七类、场景轴七类、阶段轴五段，每则配一个虚构故事和 2～3 条可执行动作。
 
-纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。列表、详情、凡例是三个独立页面，共用一套吸顶站点头部（logo + 站名 + 站点级导航「全部准则 / 凡例」+ 搜索 + 主题，分类导航留在页内）；详情页地址 `detail.html?no=12`，`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
+纯静态目录，根目录即发布目录：GitHub Pages / Cloudflare Pages 都直接指向根目录。站点按页拆开：首页（index.html）→ 全部准则（all.html）→ 三个视角总览（cats / scenes / stages.html）→ 19 个分类页（cat/ scene/ stage/ 各一页一类）→ 详情（detail.html?no=12）。所有页面共用一套吸顶站点头部（logo + 站名 + 站点级导航「全部准则 / 凡例」+ 搜索 + 主题），分类导航一律留在正文；`data.js` 是唯一内容源。详情页可朗读（浏览器自带语音合成，逐段高亮、可连播）。
 
 ## 目录
 
 ```
 悟言/                    仓库根目录＝发布目录
-├── index.html           列表页：首屏 + 视角切换 + 分类列表 + 搜索
+├── index.html           首页：引语 + 统计 + 三个视角入口 + 三则推荐（由生成器产出）
+├── all.html             全部准则：50 则按性质分组 + 侧栏联动 + 搜索结果页（?q=）
+├── cats.html            视角总览：按性质（七类）
+├── scenes.html          视角总览：按场景（七类）
+├── stages.html          视角总览：按阶段（五段人生）
+├── cat/                 分类页 ×7（speech / heart / bound / temper / integrity / relation / work）
+├── scene/               分类页 ×7（campus / work / home / friend / daily / online / self）
+├── stage/               分类页 ×5（school / college / career / family / elder）
+├── sitemap.xml          全站收录清单（26 个页面 + 50 条详情 URL，由生成器产出）
 ├── detail.html          详情页：detail.html?no=12 一页一则，顶部吸顶导航 + 右下角浮动朗读按钮（含进度环与设置条）
 ├── about.html           凡例页
 ├── assets/
-│   ├── style.css        三页共用的全部样式（含浮动朗读按钮与段落高亮）
-│   └── wuyan.js         共享层：数据整理 + 主题切换
-├── data.js              数据层：分类、50 则条目、场景标签、怎么做（唯一内容源）
+│   ├── style.css        全站共用样式（含分类页、视角总览、浮动朗读按钮与段落高亮）
+│   └── wuyan.js         共享层：数据整理 + 主题切换 + 头部搜索跳转
+├── data.js              数据层：分类、50 则条目、场景与阶段标签、怎么做（唯一内容源）
+├── tools/make-pages.js  页面生成器：读 data.js，产出首页 / 全部 / 三总览 / 19 分类页 / sitemap（Node 内置模块，无依赖）
 ├── 404.html             找不到页面时的兜底页，带「回首页」
-├── robots.txt           允许收录（多页静态站，未配 sitemap）
+├── robots.txt           允许收录，并指向 sitemap.xml
 ├── .nojekyll            跳过后处理，避免静态资源被 Jekyll 处理
 ├── .gitignore           忽略系统与编辑器杂物
 ├── docs/                四份独立文档，各管一件事（不参与发布，只是仓库里的档案）
@@ -31,7 +40,15 @@
 
 ## 改内容只动一个文件
 
-`data.js` 里加一条要改三处：`ENTRIES` 加对象、`SCENE_OF` 加场景、`TODO_OF` 加动作（后两处都以**标题**为键，改标题必须同步）。编号、条数、分类计数、搜索会自动算。
+`data.js` 里加一条要改三处：`ENTRIES` 加对象、`SCENE_OF` 加场景、`TODO_OF` 加动作（后两处都以**标题**为键，改标题必须同步；阶段标签走 `STAGE_OF`，同理）。
+
+改完跑一次生成器，把页面刷出来：
+
+```bash
+node tools/make-pages.js      # 产出 24 个页面 + sitemap.xml
+```
+
+编号、条数、分类计数、搜索、分类页数量与 sitemap 都由数据自动算。新增一个分类 = 在 `CATS / SCENES / STAGES` 里加一项，生成器会多出一页并接到总览页与 chips 导航上；`detail.html`、`about.html`、`404.html` 是手写页，不受生成器影响。
 
 ## 发布
 

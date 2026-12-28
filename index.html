@@ -3,24 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>悟言 · 为人处世四十二则</title>
-<meta name="description" content="悟言：50 条常用为人处世准则，按性质分七类、按场景分七类、按人生阶段分五段，每条配一则短故事，可换主题，也能听。">
+<title>悟言 · 为人处世 50 则</title>
+<meta name="description" content="悟言收 50 条为人处世的常用准则，可按性质（7 类）、按场景（7 类）、按人生阶段（5 段）三种方式翻，每条配一则虚构故事和 2～3 条可执行动作。">
+<link rel="canonical" href="https://larkerdev.github.io/wuyan/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="悟言">
+<meta property="og:title" content="悟言 · 为人处世 50 则">
+<meta property="og:description" content="悟言收 50 条为人处世的常用准则，可按性质（7 类）、按场景（7 类）、按人生阶段（5 段）三种方式翻，每条配一则虚构故事和 2～3 条可执行动作。">
+<meta property="og:url" content="https://larkerdev.github.io/wuyan/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23a63d2f'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='serif' fill='%23fff8ec'%3E悟%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body class="is-index">
-
+<body data-root="./">
 <header class="top">
   <a class="brand" href="./index.html" aria-label="悟言 首页">
     <span class="seal">悟</span>
     <span class="brand-txt">
       <span class="brand-name">悟言</span>
-      <span class="brand-sub">为人处世 · 四十二则与故事</span>
+      <span class="brand-sub">为人处世 · 50 则与故事</span>
     </span>
   </a>
   <nav class="mainnav" aria-label="站点导航">
-    <a href="./index.html" class="on" aria-current="page">全部准则</a>
+    <a href="./all.html">全部准则</a>
     <a href="./about.html">凡例</a>
   </nav>
   <div class="top-right">
@@ -40,193 +45,77 @@
   </div>
 </header>
 
-<section class="hero">
-  <p class="hero-quote">「世事洞明皆学问，人情练达即文章。」<cite>—— 《红楼梦》</cite></p>
-  <div class="hero-line"></div>
-  <p class="hero-intro">悟言收 50 条为人处世的常用准则，可以三个角度看：按性质分七类，讲这是什么道理；按场景分七类，讲在哪里用得上；按阶段分五段，讲哪一段最该先学会。每一条只讲一件事：为什么这样做，以及一个故事里这样做与不这样做的差别。不必从头读到尾，遇到难处，翻到哪一则算哪一则。</p>
-  <div class="hero-meta">
-    <div class="stat"><b id="statCats">7</b><span>类性质</span></div>
-    <div class="stat"><b id="statScenes">6</b><span>类场景</span></div>
-    <div class="stat"><b id="statStages">5</b><span>个人生阶段</span></div>
-    <div class="stat"><b id="statEntries">50</b><span>则与故事</span></div>
-  </div>
-  <div class="hero-btns">
-    <button class="btn solid" id="lucky">随便读一则</button>
-    <a class="btn" href="#g-speech">从言语读起</a>
-  </div>
-</section>
+<main class="page home">
+  <section class="hero">
+    <p class="hero-quote">「世事洞明皆学问，人情练达即文章。」<cite>—— 《红楼梦》</cite></p>
+    <div class="hero-line"></div>
+    <p class="hero-intro">悟言收 50 条为人处世的常用准则。三条路进：按性质看这是什么道理，按场景看在哪里用得上，按阶段看哪一段最该先学会。每一条只讲一件事——为什么这样做，以及一个故事里这样做与不这样做的差别。</p>
+    <div class="hero-meta">
+      <div class="stat"><b>7</b><span>类性质</span></div>
+      <div class="stat"><b>7</b><span>类场景</span></div>
+      <div class="stat"><b>5</b><span>个人生阶段</span></div>
+      <div class="stat"><b>50</b><span>则与故事</span></div>
+    </div>
+    <div class="hero-btns">
+      <a class="btn solid" href="./all.html">全部 50 则</a>
+      <a class="btn" href="./cat/speech.html">从「好好说话」读起</a>
+    </div>
+  </section>
 
-<div class="viewbar">
-  <span class="vb-label">视角</span>
-  <div class="seg" role="group" aria-label="切换分类视角">
-    <button data-axis="cat" class="on">按性质</button>
-    <button data-axis="scene">按场景</button>
-    <button data-axis="stage">按阶段</button>
-  </div>
-</div>
+  <section class="home-sec">
+    <h2 class="sec-title">三个入口</h2>
+    <div class="grid axis-grid">
+<a class="gcard axis-card" href="./cats.html">
+    <p class="eyebrow">按性质</p>
+    <h2>七类性质<span class="n">7</span></h2>
+    <p>性质回答「这是什么道理」。</p>
+    <p class="peek">言语之尺 · 待人之诚 · 分寸与边界 · 心性与情绪 …</p>
+  </a>
+<a class="gcard axis-card" href="./scenes.html">
+    <p class="eyebrow">按场景</p>
+    <h2>七类场景<span class="n">7</span></h2>
+    <p>场景回答「在哪里用得上」。</p>
+    <p class="peek">校园 · 职场 · 家庭 · 朋友 …</p>
+  </a>
+<a class="gcard axis-card" href="./stages.html">
+    <p class="eyebrow">按阶段</p>
+    <h2>五个人生阶段<span class="n">5</span></h2>
+    <p>阶段回答「哪一段最该先学会」。</p>
+    <p class="peek">中小学 · 大学与初入社会 · 职场这些年 · 成家之后 …</p>
+  </a>
+    </div>
+  </section>
 
-<div class="wrap">
-  <nav class="rail" id="rail" aria-label="分类导航"></nav>
-  <div class="content" id="content">
-    <div class="empty" id="empty">没有找到相关的准则，换个词试试。</div>
-  </div>
-</div>
-
+  <section class="home-sec">
+    <h2 class="sec-title">不知道从哪读起</h2>
+    <p class="sec-note">这三则是被读得最多的起点：先听、先划界、先把一个人的关系接住。</p>
+    <div class="entries">
+      <a class="entry" href="./detail.html?no=1">
+  <span class="idx">01</span>
+  <span class="body"><h3>先听后说</h3><p class="gist">把别人的话听完，再放自己的话出来</p>
+  <span class="tgs"><span class="tg tg-cat">言语之尺</span><span class="tg">职场</span><span class="tg">家庭</span><span class="tg tg-stage">中小学</span></span></span>
+  <span class="more">读故事 ›</span>
+</a>
+<a class="entry" href="./detail.html?no=43">
+  <span class="idx">02</span>
+  <span class="body"><h3>同桌的界线先说清</h3><p class="gist">共用一张桌子，先把界线说清楚，别靠忍</p>
+  <span class="tgs"><span class="tg tg-cat">分寸与边界</span><span class="tg">校园</span><span class="tg">朋友</span><span class="tg tg-stage">中小学</span></span></span>
+  <span class="more">读故事 ›</span>
+</a>
+<a class="entry" href="./detail.html?no=50">
+  <span class="idx">03</span>
+  <span class="body"><h3>被孤立时，先找一个人说话</h3><p class="gist">别急着讨好一群人，先接住一个人</p>
+  <span class="tgs"><span class="tg tg-cat">待人之诚</span><span class="tg">校园</span><span class="tg">朋友</span><span class="tg tg-stage">中小学</span></span></span>
+  <span class="more">读故事 ›</span>
+</a>
+    </div>
+  </section>
+</main>
 <footer class="foot">
   <div class="fseal"><i>悟</i>悟言</div>
-  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="./about.html" class="foot-link">凡例</a></div>
+  <div class="foot-note">故事皆为原创虚构，供自省参考 · <a href="./about.html" class="foot-link">凡例</a> · <a href="./all.html" class="foot-link">全部 50 则</a></div>
 </footer>
-
 <script src="./data.js"></script>
 <script src="./assets/wuyan.js"></script>
-<script>
-/* =========================================================
-   列表页：侧栏、分组列表、视角切换、搜索
-   详情是独立页面 detail.html，这里只做跳转
-   ========================================================= */
-var CATS = WY.CATS, ENTRIES = WY.ENTRIES, SCENES = WY.SCENES;
-var sceneNames = WY.sceneNames, hay = WY.hay;
-
-var rail = document.getElementById("rail");
-var content = document.getElementById("content");
-var emptyEl = document.getElementById("empty");
-var STAGES = WY.STAGES, stageNames = WY.stageNames;
-var axisParam = new URLSearchParams(location.search).get("axis");
-var axis = (axisParam === "scene" || axisParam === "stage") ? axisParam : "cat";
-var railKw = "";
-
-var AXES = {
-  cat:   {src: CATS,   label: "七类性质"},
-  scene: {src: SCENES, label: "七类场景"},
-  stage: {src: STAGES, label: "五个人生阶段"}
-};
-
-function inGroup(e, c){
-  if(axis === "cat") return e.cat === c.id;
-  if(axis === "scene") return e.scenes.indexOf(c.id) > -1;
-  return e.stages.indexOf(c.id) > -1;
-}
-
-function groupCount(c){
-  return ENTRIES.filter(function(e){
-    if(!inGroup(e, c)) return false;
-    return !railKw || hay(e).indexOf(railKw) > -1;
-  }).length;
-}
-
-function renderRail(){
-  var src = AXES[axis].src;
-  rail.innerHTML = '<p class="rail-title">' + AXES[axis].label + '</p>'
-    + src.map(function(c){
-        var n = groupCount(c);
-        return '<a href="#g-' + c.id + '" data-group="' + c.id + '"' + (n ? "" : ' class="dim"') + '>' + c.name
-          + '<span class="n">' + n + '</span></a>';
-      }).join("");
-}
-
-function renderList(keyword){
-  var kw = (keyword || "").trim();
-  var groups = AXES[axis].src;
-  var html = "";
-  var total = 0;
-  groups.forEach(function(c){
-    var list = ENTRIES.filter(function(e){
-      if(!inGroup(e, c)) return false;
-      if(!kw) return true;
-      return hay(e).indexOf(kw) > -1;
-    });
-    if(!list.length) return;
-    total += list.length;
-    html += '<section class="cat" id="g-' + c.id + '">'
-      + '<div class="cat-head"><span class="cat-seal">' + c.seal + '</span><h2>' + c.name + '</h2></div>'
-      + '<p class="cat-desc">' + c.desc + '</p>'
-      + '<div class="entries">'
-      + list.map(function(e, i){
-          var tags = (axis !== "cat" ? '<span class="tg tg-cat">' + e.catName + '</span>' : '')
-            + sceneNames(e).map(function(n){ return '<span class="tg">' + n + '</span>'; }).join("");
-          return '<a class="entry" href="./detail.html?no=' + e.no + '">'
-            + '<span class="idx">' + String(i + 1).padStart(2,"0") + '</span>'
-            + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p>'
-            + '<span class="tgs">' + tags + '</span></span>'
-            + '<span class="more">读故事 ›</span>'
-            + '</a>';
-        }).join("")
-      + '</div></section>';
-  });
-  content.innerHTML = html;
-  content.appendChild(emptyEl);
-  emptyEl.style.display = total ? "none" : "block";
-  observeCats();
-}
-
-/* 分类高亮 */
-var io = null;
-function observeCats(){
-  if(io) io.disconnect();
-  var sections = content.querySelectorAll(".cat");
-  if(!sections.length) return;
-  io = new IntersectionObserver(function(rows){
-    rows.forEach(function(r){
-      if(r.isIntersecting){
-        var id = r.target.id.replace("g-","");
-        rail.querySelectorAll("a").forEach(function(a){
-          a.classList.toggle("on", a.dataset.group === id);
-        });
-      }
-    });
-  }, {rootMargin:"-96px 0px -68% 0px", threshold:0});
-  sections.forEach(function(s){ io.observe(s); });
-}
-
-/* 视角切换 */
-document.querySelectorAll(".seg button").forEach(function(b){
-  b.addEventListener("click", function(){
-    if(axis === b.dataset.axis) return;
-    axis = b.dataset.axis;
-    document.querySelectorAll(".seg button").forEach(function(x){
-      x.classList.toggle("on", x === b);
-    });
-    renderRail();
-    renderList(q.value);
-    var bar = document.querySelector(".viewbar");
-    var y = bar.getBoundingClientRect().top + window.pageYOffset - 72;
-    window.scrollTo({top: Math.max(0, y)});
-  });
-});
-
-/* 随便读一则 */
-document.getElementById("lucky").addEventListener("click", function(){
-  var e = ENTRIES[Math.floor(Math.random() * ENTRIES.length)];
-  location.href = "./detail.html?no=" + e.no;
-});
-
-/* 搜索 */
-var q = document.getElementById("q");
-var kwParam = new URLSearchParams(location.search).get("q");
-if(kwParam){ q.value = kwParam; railKw = kwParam.trim(); }
-var timer = null;
-q.addEventListener("input", function(){
-  clearTimeout(timer);
-  timer = setTimeout(function(){
-    railKw = q.value.trim();
-    renderRail();
-    renderList(q.value);
-  }, 160);
-});
-
-/* 底数随数据变，不硬编码 */
-document.getElementById("statCats").textContent = CATS.length;
-document.getElementById("statScenes").textContent = SCENES.length;
-document.getElementById("statStages").textContent = STAGES.length;
-document.getElementById("statEntries").textContent = ENTRIES.length;
-
-/* 头部导航「按性质 / 按场景」可带 ?axis= 直接落到对应视角 */
-document.querySelectorAll(".seg button").forEach(function(x){
-  x.classList.toggle("on", x.dataset.axis === axis);
-});
-
-renderRail();
-renderList(q.value);
-</script>
 </body>
 </html>

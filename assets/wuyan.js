@@ -86,12 +86,13 @@
       box.classList.remove("mobile-on");
       if(tog) tog.setAttribute("aria-expanded","false");
     });
-    /* 详情页、凡例页：回车带着关键词回列表页搜 */
+    /* 详情页、凡例页、分类页：回车带着关键词回「全部准则」搜 */
     q.addEventListener("keydown", function(ev){
       if(ev.key !== "Enter") return;
       if(document.body.classList.contains("is-index")) return;
       var kw = q.value.trim();
-      location.href = "./index.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
+      var root = document.body.dataset.root || "./";
+      location.href = root + "all.html" + (kw ? "?q=" + encodeURIComponent(kw) : "");
     });
   })();
 

@@ -16,11 +16,11 @@
     <span class="seal">悟</span>
     <span class="brand-txt">
       <span class="brand-name">悟言</span>
-      <span class="brand-sub">为人处世 · 四十二则与故事</span>
+      <span class="brand-sub">为人处世 · 50 则与故事</span>
     </span>
   </a>
   <nav class="mainnav" aria-label="站点导航">
-    <a href="./index.html" class="on" aria-current="page">全部准则</a>
+    <a href="./all.html" class="on" aria-current="page">全部准则</a>
     <a href="./about.html">凡例</a>
   </nav>
   <div class="top-right">
@@ -82,14 +82,14 @@
   if(desc) desc.setAttribute("content", e.gist);
 
   article.innerHTML =
-    '<p class="detail-kicker"><a class="k-link" href="./index.html#g-' + e.cat + '"><b>' + e.catName + '</b></a> ／ '
+    '<p class="detail-kicker"><a class="k-link" href="./cat/' + e.cat + '.html"><b>' + e.catName + '</b></a> ／ '
       + e.scenes.map(function(id){
-          return '<a class="k-link" href="./index.html?axis=scene#g-' + id + '">' + (WY.SCENE_NAME[id] || id) + '</a>';
+          return '<a class="k-link" href="./scene/' + id + '.html">' + (WY.SCENE_NAME[id] || id) + '</a>';
         }).join('<span class="k-sep">·</span>')
       + ' ／ 第 ' + e.no + ' 则</p>'
       + '<p class="detail-where">常用于 '
       + e.stages.map(function(id){
-          return '<a class="k-link" href="./index.html?axis=stage#g-' + id + '">' + (WY.STAGE_NAME[id] || id) + '</a>';
+          return '<a class="k-link" href="./stage/' + id + '.html">' + (WY.STAGE_NAME[id] || id) + '</a>';
         }).join('<span class="k-sep">·</span>')
       + '</p>'
     + '<h1 class="detail-title">' + e.title + '</h1>'
