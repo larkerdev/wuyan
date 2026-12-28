@@ -115,22 +115,19 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
   font:inherit;font-size:13.5px;width:112px;
 }
 .search input::placeholder{color:var(--muted)}
-.themepick{position:relative;margin-left:4px}
+.themepick{position:relative;margin-left:4px;display:flex;align-items:center}
+/* 入口只占一颗点的位置：当前主题色，点开出面板 */
 .themepick-btn{
-  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
-  width:auto;height:26px;padding:0 7px;
-  border:1px solid var(--line);border-radius:8px;background:transparent;
-  transition:border-color .2s,background .2s;
+  display:grid;place-items:center;cursor:pointer;
+  width:22px;height:22px;padding:0;border:0;border-radius:50%;
+  background:transparent;transition:box-shadow .2s;
 }
-.themepick-btn:hover{border-color:var(--accent);background:color-mix(in srgb, var(--accent-soft) 55%, transparent)}
-.themepick-btn .caret{
-  width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;
-  border-top:4.5px solid var(--muted);transition:transform .2s;
-}
-.themepick.open .themepick-btn .caret{transform:rotate(180deg)}
+.themepick-btn:hover{box-shadow:0 0 0 4px color-mix(in srgb, var(--accent-soft) 75%, transparent)}
+.themepick-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.themepick-btn .tp-swatch{width:17px;height:17px;flex:0 0 17px;border-radius:50%}
 .tp-swatch{
-  width:13px;height:13px;border-radius:50%;display:inline-block;flex:0 0 13px;
-  border:1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  display:inline-block;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--ink) 28%, transparent);
   box-shadow:0 0 0 1px color-mix(in srgb, var(--paper) 60%, transparent);
   transition:box-shadow .2s;
 }
@@ -153,7 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
 .themepick-menu .tp{
   display:flex;align-items:center;gap:9px;width:100%;
   padding:7px 9px;border:0;border-radius:7px;background:none;cursor:pointer;
-  font:inherit;font-size:13px;letter-spacing:.06em;color:var(--ink2);text-align:left;transition:.16s;
+  font:inherit;font-size:13px;letter-spacing:.06em;color:var(--ink);text-align:left;transition:.16s;
 }
 .themepick-menu .tp:hover{background:var(--accent-soft);color:var(--accent)}
 .themepick-menu .tp[aria-pressed="true"]{color:var(--ink);font-weight:500}

@@ -82,7 +82,7 @@ function themePicker(){
   ).join("\n");
   return `<div class="themepick" data-theme-pick>
       <button class="themepick-btn" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="切换主题风格" title="切换主题风格">
-        <span class="tp-swatch p" data-tp-current aria-hidden="true"></span><i class="caret" aria-hidden="true"></i>
+        <span class="tp-swatch p" data-tp-current aria-hidden="true"></span>
       </button>
       <div class="themepick-menu" id="themeMenu" role="menu" aria-label="主题风格">
 ${items}
