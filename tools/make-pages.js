@@ -97,24 +97,40 @@ const NAVGROUPS = [
   { id: "stage", file: "stages.html", title: "按年龄 · 五段", src: () => STAGES }
 ];
 function navMenus(root, active){
+  const onAxis = (active === "cat" || active === "scene" || active === "stage") ? active : "cat";
   const on = (active === "cat" || active === "scene" || active === "stage") ? " on" : "";
-  const cols = NAVGROUPS.map(g => {
+
+  const rail = NAVGROUPS.map(g => {
+    const sel = g.id === onAxis;
+    return `        <button class="rail-item${sel ? " on" : ""}" type="button" role="tab"
+          aria-selected="${sel}" aria-controls="pane-${g.id}" data-rail="${g.id}">
+          <span>${g.title.split(" · ")[0]}</span><i>${g.title.split(" · ")[1]}</i>
+        </button>`;
+  }).join("\n");
+
+  const panes = NAVGROUPS.map(g => {
     const items = g.src().map(c => {
       const n = ENTRIES.filter(e => g.id === "cat" ? e.cat === c.id
         : g.id === "scene" ? e.scenes.includes(c.id) : e.stages.includes(c.id)).length;
       return `<a role="menuitem" href="${root}${g.id}/${c.id}.html">${esc(c.name)}<span class="n">${n}</span></a>`;
     }).join("");
-    return `      <div class="dm-col">
-        <a class="dm-h" role="menuitem" href="${root}${g.file}">${g.title}<i>总览 ›</i></a>
+    return `      <div class="split-pane${g.id === onAxis ? " on" : ""}" id="pane-${g.id}" role="tabpanel" data-pane="${g.id}">
+        <a class="pane-all" role="menuitem" href="${root}${g.file}">${g.title}<i>总览 ›</i></a>
 ${items}
       </div>`;
   }).join("\n");
-  return `    <div class="navdrop navdrop-wide" data-drop>
+
+  return `    <div class="navdrop navdrop-wide" data-drop data-axis="${onAxis}">
       <button class="navdrop-btn${on}" type="button" aria-expanded="false" aria-controls="drop-all">
         <span class="lg">分类</span><span class="sm">分类</span><i class="caret" aria-hidden="true"></i>
       </button>
-      <div class="navdrop-menu wide" id="drop-all" role="menu" aria-label="按性质、场景、年龄分类">
-${cols}
+      <div class="navdrop-menu wide split" id="drop-all">
+        <div class="split-rail" role="tablist" aria-label="选择分类角度">
+${rail}
+        </div>
+        <div class="split-panes">
+${panes}
+        </div>
       </div>
     </div>`;
 }

@@ -129,7 +129,7 @@
   })();
 
 
-  /* ================= 头部子菜单（性质 / 场景 / 年龄段） ================= */
+  /* ================= 头部「分类」：两级导航（左选角度，右列分类） ================= */
   (function initNavDrop(){
     var drops = Array.prototype.slice.call(document.querySelectorAll("[data-drop]"));
     if(!drops.length) return;
@@ -166,6 +166,34 @@
         d.classList.remove("open");
         var b = d.querySelector(".navdrop-btn");
         if(b) b.setAttribute("aria-expanded","false");
+      });
+    });
+
+    /* 分类面板：左栏选角度（性质 / 场景 / 年龄），右侧换成对应分类 */
+    drops.forEach(function(d){
+      var rail = d.querySelector(".split-rail");
+      if(!rail) return;
+      var btns = [].slice.call(rail.querySelectorAll(".rail-item"));
+      var panes = [].slice.call(d.querySelectorAll(".split-pane"));
+      function pick(id){
+        btns.forEach(function(x){
+          var on = x.getAttribute("data-rail") === id;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-selected", String(on));
+        });
+        panes.forEach(function(p2){ p2.classList.toggle("on", p2.getAttribute("data-pane") === id); });
+        d.setAttribute("data-axis", id);
+      }
+      btns.forEach(function(x){
+        var id = x.getAttribute("data-rail");
+        x.addEventListener("click", function(){ pick(id); });
+        x.addEventListener("mouseenter", function(){ pick(id); });
+        x.addEventListener("focus", function(){ pick(id); });
+      });
+      /* 重新打开时回到当前页所属角度，避免停在别的轴上 */
+      var btn = d.querySelector(".navdrop-btn");
+      if(btn) btn.addEventListener("click", function(){
+        pick(d.getAttribute("data-axis") || (btns[0] && btns[0].getAttribute("data-rail")));
       });
     });
   })();
