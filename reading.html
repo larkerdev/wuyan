@@ -113,19 +113,19 @@
     <h2 class="sec-title">还没挑的话，先从这三则起</h2>
     <p class="sec-note">先听、先记住小事、先把关系的刻度摸清——这三则是多数人补得回来的三个起点。</p>
     <div class="entries">
-      <a class="entry" href="./detail.html?no=1">
+      <a class="entry" href="./detail/1.html">
   <span class="idx">01</span>
   <span class="body"><h3>先听后说</h3><p class="gist">把别人的话听完，再放自己的话出来</p>
   <span class="tgs"><span class="tg tg-cat">言语之尺</span><span class="tg">职场</span><span class="tg">家庭</span><span class="tg tg-stage">中小学</span></span></span>
   <span class="more">读故事 ›</span>
 </a>
-<a class="entry" href="./detail.html?no=7">
+<a class="entry" href="./detail/7.html">
   <span class="idx">02</span>
   <span class="body"><h3>记住小事</h3><p class="gist">记得住别人的细节，比说一百句好话有用</p>
   <span class="tgs"><span class="tg tg-cat">待人之诚</span><span class="tg">职场</span><span class="tg">朋友</span><span class="tg tg-stage">中小学</span></span></span>
   <span class="more">读故事 ›</span>
 </a>
-<a class="entry" href="./detail.html?no=17">
+<a class="entry" href="./detail/17.html">
   <span class="idx">03</span>
   <span class="body"><h3>关系要有刻度</h3><p class="gist">把客气当亲热，是很多人吃亏的开始</p>
   <span class="tgs"><span class="tg tg-cat">分寸与边界</span><span class="tg">朋友</span><span class="tg">职场</span><span class="tg tg-stage">中小学</span></span></span>
@@ -147,7 +147,7 @@
   var empty = document.getElementById("stEmpty");
   function row(e){
     return '<div class="st-item" data-no="' + e.no + '">'
-      + '<a class="st-main" href="./detail.html?no=' + e.no + '"><span class="idx">' + e.pad + '</span>'
+      + '<a class="st-main" href="./detail/' + e.no + '.html"><span class="idx">' + e.pad + '</span>'
       + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p></span></a>'
       + '<span class="st-act"><button class="st-btn" type="button" data-done="' + e.no + '">读完</button></span>'
       + '</div>';

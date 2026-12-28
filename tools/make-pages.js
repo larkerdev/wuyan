@@ -1,7 +1,7 @@
 /* 悟言 · 静态页面生成器
    从 data.js 生成：首页、全部准则、三个视角总览页、每类一页（性质 7 / 场景 7 / 阶段 5）、sitemap。
    用法：node tools/make-pages.js
-   注意：详情页 detail.html 不生成，仍由页面读 data.js 渲染。 */
+   注意：详情页已静态化，每则一个 detail/<no>.html；detail.html?no=N 作为兼容入口保留。 */
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
@@ -15,7 +15,7 @@ vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "data.js"), "utf8"), sandbox);
 const D = sandbox.window.WUYAN_DATA;
 const CATS = D.CATS, ENTRIES = D.ENTRIES, SCENES = D.SCENES, STAGES = D.STAGES;
-const SCENE_OF = D.SCENE_OF, STAGE_OF = D.STAGE_OF;
+const SCENE_OF = D.SCENE_OF, STAGE_OF = D.STAGE_OF, TODO_OF = D.TODO_OF;
 
 const SCENE_NAME = {}; SCENES.forEach(s => SCENE_NAME[s.id] = s.name);
 const STAGE_NAME = {}; STAGES.forEach(s => STAGE_NAME[s.id] = s.name);
@@ -27,6 +27,7 @@ ENTRIES.forEach((e, i) => {
   e.stages = (STAGE_OF[e.title] || []).slice();
   e.sceneNames = e.scenes.map(id => SCENE_NAME[id]);
   e.stageNames = e.stages.map(id => STAGE_NAME[id]);
+  e.todo = (TODO_OF[e.title] || []).slice();
 });
 
 /* ---------- 轴 ---------- */
@@ -201,7 +202,7 @@ function tagsHTML(e, axis) {
 }
 
 function entryHTML(e, idx, axis, root) {
-  return `<a class="entry" href="${root}detail.html?no=${e.no}">
+  return `<a class="entry" href="${root}detail/${e.no}.html">
   <span class="idx">${String(idx + 1).padStart(2, "0")}</span>
   <span class="body"><h3>${esc(e.title)}</h3><p class="gist">${esc(e.gist)}</p>
   <span class="tgs">${tagsHTML(e, axis)}</span></span>
@@ -453,7 +454,7 @@ function allPage() {
 /* ---------- 共用：一行准则（带本机操作按钮） ---------- */
 function stRow(e, root, act){
   return `<div class="st-item" data-no="${e.no}">
-  <a class="st-main" href="${root}detail.html?no=${e.no}">
+  <a class="st-main" href="${root}detail/${e.no}.html">
     <span class="idx">${e.pad}</span>
     <span class="body"><h3>${esc(e.title)}</h3><p class="gist">${esc(e.gist)}</p>
     <span class="tgs">${tagsHTML(e, "none")}</span></span>
@@ -498,7 +499,7 @@ function readingPage() {
   var empty = document.getElementById("stEmpty");
   function row(e){
     return '<div class="st-item" data-no="' + e.no + '">'
-      + '<a class="st-main" href="./detail.html?no=' + e.no + '"><span class="idx">' + e.pad + '</span>'
+      + '<a class="st-main" href="./detail/' + e.no + '.html"><span class="idx">' + e.pad + '</span>'
       + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p></span></a>'
       + '<span class="st-act"><button class="st-btn" type="button" data-done="' + e.no + '">读完</button></span>'
       + '</div>';
@@ -569,7 +570,7 @@ ${secs}
 
   function row(e){
     return '<div class="st-item" data-no="' + e.no + '">'
-      + '<a class="st-main" href="./detail.html?no=' + e.no + '"><span class="idx">' + e.pad + '</span>'
+      + '<a class="st-main" href="./detail/' + e.no + '.html"><span class="idx">' + e.pad + '</span>'
       + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p></span></a>'
       + '<span class="st-act"><button class="st-btn solid" type="button" data-start="' + e.no + '">开始读</button>'
       + '<button class="st-btn" type="button" data-drop="' + e.no + '">移除</button></span>'
@@ -598,12 +599,84 @@ ${secs}
     } else {
       var no = t.getAttribute("data-start");
       WY.local.add("reading", no);
-      location.href = "./detail.html?no=" + no;
+      location.href = "./detail/" + no + ".html";
     }
   });
   paint();
 })();
 </script>
+</body>
+</html>
+`;
+}
+
+const FAB = `<p class="sr-only" id="ttsLive" aria-live="polite" role="status"></p>
+
+<!-- 浮动朗读按钮：点圆钮就开读，⋯ 展开语速/连播/停止 -->
+<div class="fab" id="fab" hidden>
+  <div class="fab-panel" id="fabPanel" hidden>
+    <button class="fp" id="fStop">停止</button>
+    <button class="fp" id="fRate">1.0×</button>
+    <button class="fp" id="fAuto" aria-pressed="true">连播</button>
+    <span class="fp-stat" id="fStat">共 8 段</span>
+  </div>
+  <div class="fab-row">
+    <button class="fab-more" id="fabMore" aria-label="朗读设置" aria-expanded="false" title="朗读设置">⋯</button>
+    <button class="fab-play" id="fabPlay" aria-label="朗读这一则" aria-pressed="false" title="朗读这一则（空格键也可以）">
+      <svg class="fab-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="fab-ring-bg" cx="28" cy="28" r="26"></circle>
+        <circle class="fab-ring-fg" id="fabRing" cx="28" cy="28" r="26"></circle>
+      </svg>
+      <svg class="fab-icon i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.4v13.2L19 12z"></path></svg>
+      <svg class="fab-icon i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="5.6" width="3.1" height="12.8" rx="1.2"></rect><rect x="13.4" y="5.6" width="3.1" height="12.8" rx="1.2"></rect></svg>
+    </button>
+  </div>
+</div>`;
+
+/* ---------- 详情页（静态化：每则一个 detail/<no>.html） ---------- */
+function detailBody(e, root) {
+  const prev = ENTRIES[e.no - 2], next = ENTRIES[e.no];
+  const sceneLinks = e.scenes.map(id =>
+    `<a class="k-link" href="${root}scene/${id}.html">${esc(SCENE_NAME[id] || id)}</a>`).join('<span class="k-sep">·</span>');
+  const stageLinks = e.stages.map(id =>
+    `<a class="k-link" href="${root}stage/${id}.html">${esc(STAGE_NAME[id] || id)}</a>`).join('<span class="k-sep">·</span>');
+  const todo = e.todo.map(t => `<li>${esc(t)}</li>`).join("");
+  return `<p class="detail-kicker"><a class="k-link" href="${root}cat/${e.cat}.html"><b>${esc(e.catName)}</b></a> ／ ${sceneLinks} ／ 第 ${e.no} 则</p>
+<p class="detail-where">常用于 ${stageLinks}</p>
+<h1 class="detail-title">${esc(e.title)}</h1>
+<div class="act-row">
+<button class="act-btn" type="button" data-act="reading" aria-pressed="false">标记在读</button>
+<button class="act-btn" type="button" data-act="plan" aria-pressed="false">加入计划</button>
+</div>
+<p class="detail-gist">${esc(e.gist)}</p>
+<div class="blk"><h4>为什么</h4><p>${esc(e.explain)}</p></div>
+<div class="story"><p>${esc(e.story)}</p></div>
+<div class="blk todo"><h4>怎么做</h4><ol>${todo}</ol></div>
+<div class="lesson"><span>启示</span><p>${esc(e.lesson)}</p></div>
+<div class="detail-tools">
+<button class="tool" id="copyLink">复制这一则的链接</button>
+<button class="tool" id="again">再读一则</button>
+</div>
+<nav class="detail-nav">
+${prev ? `<a href="./${prev.no}.html"><i>上一则</i><b>${esc(prev.title)}</b></a>` : "<span></span>"}
+${next ? `<a class="nx" href="./${next.no}.html"><i>下一则</i><b>${esc(next.title)}</b></a>` : "<span></span>"}
+</nav>`;
+}
+
+function detailPage(e) {
+  const root = "../";
+  return head({
+    title: `${e.title} · 悟言`,
+    desc: e.gist,
+    path: `detail/${e.no}.html`,
+    root
+  }) + `<body data-base="${root}">
+<a class="skip" href="#article">跳到正文</a>
+${header(root, "")}
+<main class="detail-wrap" id="article">${detailBody(e, root)}</main>
+${FAB}
+<script>window.WY_PAGE = { no: ${e.no} };</script>
+${SCRIPTS(root)}<script src="${root}assets/detail.js"></script>
 </body>
 </html>
 `;
@@ -615,7 +688,7 @@ function sitemap() {
   CATS.forEach(c => urls.push(`cat/${c.id}.html`));
   SCENES.forEach(s => urls.push(`scene/${s.id}.html`));
   STAGES.forEach(s => urls.push(`stage/${s.id}.html`));
-  ENTRIES.forEach(e => urls.push(`detail.html?no=${e.no}`));
+  ENTRIES.forEach(e => urls.push(`detail/${e.no}.html`));
   const today = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -654,8 +727,9 @@ AXES.forEach(a => {
 });
 write("reading.html", readingPage());
 write("recommend.html", recommendPage());
+ENTRIES.forEach(e => write(`detail/${e.no}.html`, detailPage(e)));
 write("sitemap.xml", sitemap());
 patchHandNav();
 
-const count = 4 + AXES.length + CATS.length + SCENES.length + STAGES.length;
-console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页 detail.html 不生成）`);
+const count = 4 + AXES.length + CATS.length + SCENES.length + STAGES.length + ENTRIES.length;
+console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页已静态化为 detail/<no>.html，detail.html 保留为带参入口）`);

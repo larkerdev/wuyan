@@ -245,10 +245,10 @@
   /* ---- 列表页给已标记的条目加角标 ---- */
   function markEntries(){
     var r = local.list("reading"), p = local.list("plan");
-    document.querySelectorAll('a.entry[href*="detail.html?no="]').forEach(function(a){
-      var m = a.getAttribute("href").match(/no=(\d+)/);
+    document.querySelectorAll('a.entry[href*="detail/"], a.entry[href*="detail.html?no="]').forEach(function(a){
+      var m = a.getAttribute("href").match(/detail\/(\d+)\.html|no=(\d+)/);
       if(!m) return;
-      var no = +m[1];
+      var no = +(m[1] || m[2]);
       a.classList.remove("is-read", "is-plan");
       var old = a.querySelector(".entry-flag");
       if(old) old.remove();
