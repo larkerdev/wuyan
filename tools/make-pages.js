@@ -90,37 +90,39 @@ ${items}
     </div>`;
 }
 
-/* ---------- 头部三组子菜单（性质 / 场景 / 阶段） ---------- */
+/* ---------- 头部：一个「分类」入口，内含性质 / 场景 / 年龄三组 ---------- */
+const NAVGROUPS = [
+  { id: "cat",   file: "cats.html",   title: "按性质 · 七类", src: () => CATS },
+  { id: "scene", file: "scenes.html", title: "按场景 · 七类", src: () => SCENES },
+  { id: "stage", file: "stages.html", title: "按年龄 · 五段", src: () => STAGES }
+];
 function navMenus(root, active){
-  const conf = [
-    { id: "cat",   label: "性质",   short: "性质", file: "cats.html",   dir: "cat",   src: CATS },
-    { id: "scene", label: "场景",   short: "场景", file: "scenes.html", dir: "scene", src: SCENES },
-    { id: "stage", label: "年龄段", short: "年龄", file: "stages.html", dir: "stage", src: STAGES }
-  ];
-  const member = (id, c) => id === "cat" ? c.id : (id === "scene"
-      ? (c.id) : c.id);
-  return conf.map(g => {
-    const on = active === g.id ? " on" : "";
-    const items = g.src.map(c => {
+  const on = (active === "cat" || active === "scene" || active === "stage") ? " on" : "";
+  const cols = NAVGROUPS.map(g => {
+    const items = g.src().map(c => {
       const n = ENTRIES.filter(e => g.id === "cat" ? e.cat === c.id
         : g.id === "scene" ? e.scenes.includes(c.id) : e.stages.includes(c.id)).length;
-      return `<a role="menuitem" href="${root}${g.dir}/${c.id}.html">${esc(c.name)}<span class="n">${n}</span></a>`;
+      return `<a role="menuitem" href="${root}${g.id}/${c.id}.html">${esc(c.name)}<span class="n">${n}</span></a>`;
     }).join("");
-    return `    <div class="navdrop" data-drop>
-      <button class="navdrop-btn${on}" type="button" aria-expanded="false" aria-controls="drop-${g.id}">
-        <span class="lg">${g.label}</span><span class="sm">${g.short}</span><i class="caret" aria-hidden="true"></i>
+    return `      <div class="dm-col">
+        <a class="dm-h" role="menuitem" href="${root}${g.file}">${g.title}<i>总览 ›</i></a>
+${items}
+      </div>`;
+  }).join("\n");
+  return `    <div class="navdrop navdrop-wide" data-drop>
+      <button class="navdrop-btn${on}" type="button" aria-expanded="false" aria-controls="drop-all">
+        <span class="lg">分类</span><span class="sm">分类</span><i class="caret" aria-hidden="true"></i>
       </button>
-      <div class="navdrop-menu" id="drop-${g.id}" role="menu">
-        <a class="dm-all" role="menuitem" href="${root}${g.file}">${g.id === "cat" ? "七类性质" : g.id === "scene" ? "七类场景" : "五个人生阶段"} 总览</a>
-        ${items}
+      <div class="navdrop-menu wide" id="drop-all" role="menu" aria-label="按性质、场景、年龄分类">
+${cols}
       </div>
     </div>`;
-  }).join("\n");
 }
 
 function header(root, active) {
   const onHome = (active === "" || active === "home") ? ' class="on" aria-current="page"' : "";
-  const onAll = active === "all" ? ' class="on" aria-current="page"' : "";
+  const onRead = active === "reading" ? ' class="on" aria-current="page"' : "";
+  const onPlan = active === "plan" ? ' class="on" aria-current="page"' : "";
   const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
   return `<header class="top">
   <a class="brand" href="${root}index.html" aria-label="悟言 首页">
@@ -133,6 +135,8 @@ function header(root, active) {
   <nav class="mainnav" aria-label="站点导航">
     <a href="${root}index.html"${onHome}><span class="lg">首页</span><span class="sm">首页</span></a>
 ${navMenus(root, active)}
+    <a href="${root}reading.html"${onRead}><span class="lg">在读</span><span class="sm">在读</span></a>
+    <a href="${root}recommend.html"${onPlan}><span class="lg">推荐</span><span class="sm">推荐</span></a>
     <a href="${root}about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>
   <div class="top-right">
@@ -418,9 +422,168 @@ function allPage() {
 `;
 }
 
+/* ---------- 共用：一行准则（带本机操作按钮） ---------- */
+function stRow(e, root, act){
+  return `<div class="st-item" data-no="${e.no}">
+  <a class="st-main" href="${root}detail.html?no=${e.no}">
+    <span class="idx">${e.pad}</span>
+    <span class="body"><h3>${esc(e.title)}</h3><p class="gist">${esc(e.gist)}</p>
+    <span class="tgs">${tagsHTML(e, "none")}</span></span>
+  </a>
+  <span class="st-act">${act}</span>
+</div>`;
+}
+const PLAN_BTN = no => `<button class="st-btn" type="button" data-plan="${no}">加入计划</button>`;
+
+/* ---------- 在读页（本机记录） ---------- */
+function readingPage() {
+  const root = "./";
+  const picks = [1, 7, 17].map(n => ENTRIES[n - 1]).filter(Boolean);
+  return head({
+    title: "在读 · 悟言",
+    desc: "悟言「在读」：记录你在这台设备上标记为在读的准则，存在本机浏览器，换设备即回到空白。",
+    path: "reading.html", root
+  }) + header(root, "reading") + `
+<main class="page">
+  <nav class="crumb" aria-label="位置"><a href="./index.html">悟言</a><span>/</span><em>在读</em></nav>
+  <header class="axis-hero tight">
+    <p class="eyebrow">在读</p>
+    <h1>正在读的这几则</h1>
+    <p class="lede">这里只放你在这台设备的浏览器里点过「在读」的准则，最近标记的排在最前。读完点一下「读完」就移出。记录只存本机，换浏览器或清缓存，就回到空白的默认状态。</p>
+  </header>
+
+  <div class="st-list" id="stList"></div>
+  <p class="st-empty" id="stEmpty" hidden>还没有在读的。去<a class="inline-link" href="./all.html">全部准则</a>里挑一则，或在任意一则的详情页点「在读」。</p>
+
+  <section class="home-sec">
+    <h2 class="sec-title">还没挑的话，先从这三则起</h2>
+    <p class="sec-note">先听、先记住小事、先把关系的刻度摸清——这三则是多数人补得回来的三个起点。</p>
+    <div class="entries">
+      ${picks.map((e, i) => entryHTML(e, i, "home", root)).join("\n")}
+    </div>
+  </section>
+</main>
+` + footer(root) + SCRIPTS(root) + `
+<script>
+(function(){
+  var list = document.getElementById("stList");
+  var empty = document.getElementById("stEmpty");
+  function row(e){
+    return '<div class="st-item" data-no="' + e.no + '">'
+      + '<a class="st-main" href="./detail.html?no=' + e.no + '"><span class="idx">' + e.pad + '</span>'
+      + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p></span></a>'
+      + '<span class="st-act"><button class="st-btn" type="button" data-done="' + e.no + '">读完</button></span>'
+      + '</div>';
+  }
+  function paint(){
+    var nos = WY.local.list("reading");
+    list.innerHTML = nos.map(function(no){ var e = WY.byNo(no); return e ? row(e) : ""; }).join("");
+    empty.hidden = nos.length > 0;
+  }
+  list.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-done]");
+    if(!b) return;
+    WY.local.remove("reading", b.getAttribute("data-done"));
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
+`;
+}
+
+/* ---------- 推荐页（编排好的读法 + 我的计划） ---------- */
+const RECS = [
+  { name: "起步 · 听和说", note: "先学会听、会说「不」、把话留三分。", nos: [1, 2, 3] },
+  { name: "职场 · 先把事做稳", note: "职场里八成的问题不在能力，在这五件小事。", nos: [37, 14, 18, 29, 39] },
+  { name: "关系 · 亲疏有度", note: "有来有往、有刻度、有边界，关系才长久。", nos: [33, 17, 35, 15] },
+  { name: "情绪 · 收住那一下", note: "被误解、得意、深夜，是三个最容易失控的时刻。", nos: [23, 24, 26] },
+  { name: "家里与长辈", note: "越亲近越容易把话说成通知，这三则专治这个。", nos: [6, 13, 36] }
+];
+function recommendPage() {
+  const root = "./";
+  const secs = RECS.map(g => `<section class="home-sec">
+    <h2 class="sec-title">${esc(g.name)}</h2>
+    <p class="sec-note">${esc(g.note)}</p>
+    <div class="st-list">
+${g.nos.map(n => ENTRIES[n - 1]).filter(Boolean).map(e => stRow(e, root, PLAN_BTN(e.no))).join("\n")}
+    </div>
+  </section>`).join("\n");
+
+  return head({
+    title: "推荐 · 悟言",
+    desc: "悟言推荐：一份编排好的读法，按起步、职场、关系、情绪、家里五组排开，可加入本机计划逐条读。",
+    path: "recommend.html", root
+  }) + header(root, "plan") + `
+<main class="page">
+  <nav class="crumb" aria-label="位置"><a href="./index.html">悟言</a><span>/</span><em>推荐</em></nav>
+  <header class="axis-hero tight">
+    <p class="eyebrow">推荐</p>
+    <h1>一条线读下去</h1>
+    <p class="lede">${ENTRIES.length} 则一次读不完，也不必按顺序读。下面这份是编好的读法：${RECS.length} 组、${RECS.reduce((a, g) => a + g.nos.length, 0)} 则，从听到说到职场再到家里。想跟就点「加入计划」，攒成自己的清单；点「开始读」进详情，同时记成在读。</p>
+  </header>
+${secs}
+  <section class="home-sec">
+    <h2 class="sec-title">我的计划 <span class="n" id="planN">0</span></h2>
+    <p class="sec-note">这份清单只存在本机浏览器里，换设备或清缓存就空了，回到上面这份默认推荐。</p>
+    <div class="st-list" id="planList"></div>
+    <p class="st-empty" id="planEmpty" hidden>还没有加入的。上面任意一则点「加入计划」，就会攒到这里。</p>
+  </section>
+</main>
+` + footer(root) + SCRIPTS(root) + `
+<script>
+(function(){
+  var planList = document.getElementById("planList");
+  var planEmpty = document.getElementById("planEmpty");
+  var planN = document.getElementById("planN");
+
+  function row(e){
+    return '<div class="st-item" data-no="' + e.no + '">'
+      + '<a class="st-main" href="./detail.html?no=' + e.no + '"><span class="idx">' + e.pad + '</span>'
+      + '<span class="body"><h3>' + e.title + '</h3><p class="gist">' + e.gist + '</p></span></a>'
+      + '<span class="st-act"><button class="st-btn solid" type="button" data-start="' + e.no + '">开始读</button>'
+      + '<button class="st-btn" type="button" data-drop="' + e.no + '">移除</button></span>'
+      + '</div>';
+  }
+  function paint(){
+    var nos = WY.local.list("plan");
+    planList.innerHTML = nos.map(function(no){ var e = WY.byNo(no); return e ? row(e) : ""; }).join("");
+    planEmpty.hidden = nos.length > 0;
+    planN.textContent = nos.length;
+    document.querySelectorAll("[data-plan]").forEach(function(b){
+      var on = WY.local.has("plan", b.getAttribute("data-plan"));
+      b.classList.toggle("on", on);
+      b.textContent = on ? "已在计划" : "加入计划";
+    });
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest("[data-plan],[data-start],[data-drop]");
+    if(!t) return;
+    if(t.hasAttribute("data-plan")){
+      WY.local.toggle("plan", t.getAttribute("data-plan"));
+      paint();
+    } else if(t.hasAttribute("data-drop")){
+      WY.local.remove("plan", t.getAttribute("data-drop"));
+      paint();
+    } else {
+      var no = t.getAttribute("data-start");
+      WY.local.add("reading", no);
+      location.href = "./detail.html?no=" + no;
+    }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
+`;
+}
+
 /* ---------- sitemap ---------- */
 function sitemap() {
-  const urls = ["index.html", "all.html", "about.html", ...AXES.map(a => a.file)];
+  const urls = ["index.html", "all.html", "about.html", "reading.html", "recommend.html", ...AXES.map(a => a.file)];
   CATS.forEach(c => urls.push(`cat/${c.id}.html`));
   SCENES.forEach(s => urls.push(`scene/${s.id}.html`));
   STAGES.forEach(s => urls.push(`stage/${s.id}.html`));
@@ -435,18 +598,21 @@ ${urls.map(u => `  <url><loc>${SITE}/${u.replace(/&/g, "&amp;")}</loc><lastmod>$
 
 /* ---------- 把手写页（详情 / 凡例 / 404）的头部导航刷成同一套 ---------- */
 function patchHandNav(){
-  const map = { "detail.html": "all", "about.html": "about", "404.html": "" };
+  const map = { "detail.html": "", "about.html": "about", "404.html": "" };
   Object.keys(map).forEach(f => {
     const file = path.join(ROOT, f);
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, "utf8");
     const active = map[f];
     const onHome = (active === "" || active === "home") ? ' class="on" aria-current="page"' : "";
-    const onAll = active === "all" ? ' class="on" aria-current="page"' : "";
+    const onRead = active === "reading" ? ' class="on" aria-current="page"' : "";
+    const onPlan = active === "plan" ? ' class="on" aria-current="page"' : "";
     const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
     const nav = `<nav class="mainnav" aria-label="站点导航">
     <a href="./index.html"${onHome}><span class="lg">首页</span><span class="sm">首页</span></a>
 ${navMenus("./", active)}
+    <a href="./reading.html"${onRead}><span class="lg">在读</span><span class="sm">在读</span></a>
+    <a href="./recommend.html"${onPlan}><span class="lg">推荐</span><span class="sm">推荐</span></a>
     <a href="./about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>`;
     let next = html.replace(/<nav class="mainnav"[\s\S]*?<\/nav>/, nav);
@@ -469,8 +635,10 @@ AXES.forEach(a => {
   write(a.file, axisPage(a.id));
   a.src.forEach((g, i) => write(`${a.dir}/${g.id}.html`, catPage(a.id, g, i)));
 });
+write("reading.html", readingPage());
+write("recommend.html", recommendPage());
 write("sitemap.xml", sitemap());
 patchHandNav();
 
-const count = 2 + AXES.length + CATS.length + SCENES.length + STAGES.length;
+const count = 4 + AXES.length + CATS.length + SCENES.length + STAGES.length;
 console.log(`\n共生成 ${count} 个页面 + sitemap.xml（详情页 detail.html 不生成）`);

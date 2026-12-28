@@ -170,9 +170,64 @@
     });
   })();
 
+
+  /* ---- 本机记录：在读 / 计划（localStorage，只存这台设备的浏览器） ---- */
+  var LKEY = "wuyan.v1";
+  function lload(){
+    var o = {};
+    try{ o = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; }catch(e){ o = {}; }
+    return { reading: Array.isArray(o.reading) ? o.reading : [], plan: Array.isArray(o.plan) ? o.plan : [] };
+  }
+  function lsave(o){ try{ localStorage.setItem(LKEY, JSON.stringify(o)); }catch(e){} }
+  var local = {
+    load: lload,
+    list: function(k){ return lload()[k].map(function(x){ return +x.no; }); },
+    has: function(k, no){ return lload()[k].some(function(x){ return +x.no === +no; }); },
+    add: function(k, no){
+      var o = lload();
+      if(o[k].some(function(x){ return +x.no === +no; })) return;
+      o[k].unshift({ no: +no, at: Date.now() });
+      lsave(o);
+      document.dispatchEvent(new CustomEvent("wy:local"));
+    },
+    remove: function(k, no){
+      var o = lload();
+      o[k] = o[k].filter(function(x){ return +x.no !== +no; });
+      lsave(o);
+      document.dispatchEvent(new CustomEvent("wy:local"));
+    },
+    toggle: function(k, no){ local.has(k, no) ? local.remove(k, no) : local.add(k, no); return local.has(k, no); },
+    count: function(k){ return lload()[k].length; }
+  };
+
+  /* ---- 列表页给已标记的条目加角标 ---- */
+  function markEntries(){
+    var r = local.list("reading"), p = local.list("plan");
+    document.querySelectorAll('a.entry[href*="detail.html?no="]').forEach(function(a){
+      var m = a.getAttribute("href").match(/no=(\d+)/);
+      if(!m) return;
+      var no = +m[1];
+      a.classList.remove("is-read", "is-plan");
+      var old = a.querySelector(".entry-flag");
+      if(old) old.remove();
+      if(r.indexOf(no) > -1 || p.indexOf(no) > -1){
+        a.classList.add(r.indexOf(no) > -1 ? "is-read" : "is-plan");
+        var sp = document.createElement("span");
+        sp.className = "entry-flag";
+        sp.textContent = r.indexOf(no) > -1 ? "在读" : "计划";
+        a.appendChild(sp);
+      }
+    });
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", markEntries);
+  }else{ markEntries(); }
+  document.addEventListener("wy:local", markEntries);
+  window.addEventListener("storage", function(ev){ if(!ev.key || ev.key === LKEY) markEntries(); });
+
   window.WY = {
     CATS: CATS, ENTRIES: ENTRIES, SCENES: SCENES, SCENE_NAME: SCENE_NAME,
     STAGES: STAGES, STAGE_NAME: STAGE_NAME,
-    sceneNames: sceneNames, stageNames: stageNames, hay: hay, byNo: byNo, setTheme: setTheme
+    sceneNames: sceneNames, stageNames: stageNames, hay: hay, byNo: byNo, setTheme: setTheme, local: local
   };
 })();
