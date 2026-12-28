@@ -62,7 +62,7 @@ node tools/make-pages.js      # 产出 28 个静态页（含 19 个分类页与 
 ### GitHub Pages（主，已上线）
 
 - 仓库：https://github.com/larkerdev/wuyan （归属 larkerdev，`main` 分支，发布源 `/ (root)`）
-- 站点：https://larkerdev.github.io/wuyan/
+- 站点：https://wuyan.ximyan.com/ （自有域名，GitHub Pages 托管；`larkerdev.github.io/wuyan` 为源地址，设置自定义域名后会跳转）
 - 协作：penship2026 以 collaborator（Write）身份加入，推送需先接受邀请
 
 推送（仓库内已配 larkerdev 令牌，凭据存在 `.git/` 内，不进提交）：
@@ -72,7 +72,7 @@ git add -A && git commit -m "改了什么"
 git push origin main
 ```
 
-绑定自有域名：根目录加 `CNAME`（只写域名，如 `wuyan.example.com`），DNS 加 CNAME 指向 `larkerdev.github.io`。
+自有域名：根目录 `CNAME` 内容是 `wuyan.ximyan.com`；域名侧加一条 `CNAME` 记录 `wuyan` → `larkerdev.github.io`（不要用 A 记录指向 GitHub IP，CNAME 才能在 GitHub 换 IP 时自动跟随）。证书由 GitHub Pages 自动签发（Let's Encrypt），在仓库 Settings → Pages 勾 `Enforce HTTPS`。换域名时只需改生成器顶部的 `SITE` 常量（`HOST` 自动派生）、`CNAME`、`robots.txt`，再 `node tools/make-pages.js`。
 
 ### 豆包云应用（备用预览入口）
 

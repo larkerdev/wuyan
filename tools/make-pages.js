@@ -7,7 +7,8 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const SITE = "https://larkerdev.github.io/wuyan";
+const SITE = "https://wuyan.ximyan.com";
+const HOST = SITE.replace(/^https?:\/\//, "");
 
 /* ---------- 读数据 ---------- */
 const sandbox = { window: {} };
@@ -60,7 +61,7 @@ function head(o) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<link rel="canonical" href="${SITE}/${o.path}">
+<link rel="canonical" href="${o.path === "index.html" ? SITE + "/" : SITE + "/" + o.path}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="悟言">
 <meta property="og:title" content="${esc(o.title)}">
@@ -656,7 +657,7 @@ function detailBody(e, root) {
 <button class="tool" id="again">再读一则</button>
 <button class="tool print-btn" type="button" onclick="window.print()">打印这一则</button>
 </div>
-<p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · larkerdev.github.io/wuyan/detail/${e.no}.html</p>
+<p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · ${HOST}/detail/${e.no}.html</p>
 <nav class="detail-nav">
 ${prev ? `<a href="./${prev.no}.html"><i>上一则</i><b>${esc(prev.title)}</b></a>` : "<span></span>"}
 ${next ? `<a class="nx" href="./${next.no}.html"><i>下一则</i><b>${esc(next.title)}</b></a>` : "<span></span>"}
@@ -720,7 +721,7 @@ ${list.map(e => `<article class="bk-entry" id="n${e.no}">
     <p class="bk-sub">为人处世 · ${ENTRIES.length} 则与故事</p>
     <p class="bk-quote">世事洞明皆学问，<br>人情练达即文章。</p>
     <p class="bk-cite">——《红楼梦》</p>
-    <p class="bk-meta">七类性质 · 七类场景 · 五个人生阶段<br>${today} · larkerdev.github.io/wuyan</p>
+    <p class="bk-meta">七类性质 · 七类场景 · 五个人生阶段<br>${today} · ${HOST}</p>
     <p class="bk-hint print-hint">屏幕上只是一份可读的底稿；点「打印成册」或用浏览器打印（A4、默认边距）即得可直接装订的小册子。</p>
     <p class="print-hint"><button class="tool print-btn" type="button" onclick="window.print()">打印成册</button></p>
   </section>
@@ -732,7 +733,7 @@ ${list.map(e => `<article class="bk-entry" id="n${e.no}">
 
   ${body}
 
-  <p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · 故事皆为原创虚构 · larkerdev.github.io/wuyan</p>
+  <p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · 故事皆为原创虚构 · ${HOST}</p>
 </main>
 ` + footer(root) + SCRIPTS(root);
 }

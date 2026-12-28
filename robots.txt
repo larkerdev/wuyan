@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # 静态多页站：index.html / detail.html / about.html
-Sitemap: https://larkerdev.github.io/wuyan/sitemap.xml
+Sitemap: https://wuyan.ximyan.com/sitemap.xml
