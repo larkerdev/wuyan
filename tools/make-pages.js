@@ -119,6 +119,7 @@ function navMenus(root, active){
 }
 
 function header(root, active) {
+  const onHome = (active === "" || active === "home") ? ' class="on" aria-current="page"' : "";
   const onAll = active === "all" ? ' class="on" aria-current="page"' : "";
   const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
   return `<header class="top">
@@ -130,7 +131,7 @@ function header(root, active) {
     </span>
   </a>
   <nav class="mainnav" aria-label="站点导航">
-    <a href="${root}all.html"${onAll}><span class="lg">全部准则</span><span class="sm">全部</span></a>
+    <a href="${root}index.html"${onHome}><span class="lg">首页</span><span class="sm">首页</span></a>
 ${navMenus(root, active)}
     <a href="${root}about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>
@@ -347,7 +348,7 @@ function allPage() {
   const title = `全部准则 · ${ENTRIES.length} 则 · 悟言`;
   const desc = `悟言全部 ${ENTRIES.length} 则的清单，按性质分七类，可搜索标题、要义、故事与做法。`;
 
-  return head({ title, desc, path: "all.html", root, bodyAttrs: ' data-search="inline"' }) + header(root, "all") + `
+  return head({ title, desc, path: "all.html", root, bodyAttrs: ' data-search="inline"' }) + header(root, "home") + `
 <main class="page">
   <header class="axis-hero tight">
     <p class="eyebrow">全部准则</p>
@@ -440,10 +441,11 @@ function patchHandNav(){
     if (!fs.existsSync(file)) return;
     const html = fs.readFileSync(file, "utf8");
     const active = map[f];
+    const onHome = (active === "" || active === "home") ? ' class="on" aria-current="page"' : "";
     const onAll = active === "all" ? ' class="on" aria-current="page"' : "";
     const onAbout = active === "about" ? ' class="on" aria-current="page"' : "";
     const nav = `<nav class="mainnav" aria-label="站点导航">
-    <a href="./all.html"${onAll}><span class="lg">全部准则</span><span class="sm">全部</span></a>
+    <a href="./index.html"${onHome}><span class="lg">首页</span><span class="sm">首页</span></a>
 ${navMenus("./", active)}
     <a href="./about.html"${onAbout}><span class="lg">凡例</span><span class="sm">凡例</span></a>
   </nav>`;
