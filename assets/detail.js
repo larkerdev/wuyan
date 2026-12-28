@@ -39,6 +39,7 @@
     + '<div class="detail-tools">'
     + '<button class="tool" id="copyLink">复制这一则的链接</button>'
     + '<button class="tool" id="again">再读一则</button>'
+    + '<button class="tool print-btn" type="button" onclick="window.print()">打印这一则</button>'
     + '</div>'
     + '<nav class="detail-nav">'
     + (prev ? '<a href="' + BASE + 'detail/' + prev.no + '.html"><i>上一则</i><b>' + prev.title + '</b></a>' : '<span></span>')

@@ -387,6 +387,7 @@ function allPage() {
     <p class="eyebrow">全部准则</p>
     <h1>${ENTRIES.length} 则，按性质排开</h1>
     <p class="lede">按性质分成七类，每类下面按顺序排。想按场景或阶段看，从${AXES.slice(1).map(a => `<a class="inline-link" href="./${a.file}">${a.label}</a>`).join("、")}进。</p>
+    <p class="lede print-hint"><button class="tool print-btn" type="button" onclick="window.print()">打印全册</button> 打印时会去掉导航与按钮，只留标题、要义与标签，A4 单栏。</p>
   </header>
 
   <div class="wrap">
@@ -656,7 +657,9 @@ function detailBody(e, root) {
 <div class="detail-tools">
 <button class="tool" id="copyLink">复制这一则的链接</button>
 <button class="tool" id="again">再读一则</button>
+<button class="tool print-btn" type="button" onclick="window.print()">打印这一则</button>
 </div>
+<p class="print-source">悟言 · 为人处世 ${ENTRIES.length} 则与故事 · larkerdev.github.io/wuyan/detail/${e.no}.html</p>
 <nav class="detail-nav">
 ${prev ? `<a href="./${prev.no}.html"><i>上一则</i><b>${esc(prev.title)}</b></a>` : "<span></span>"}
 ${next ? `<a class="nx" href="./${next.no}.html"><i>下一则</i><b>${esc(next.title)}</b></a>` : "<span></span>"}

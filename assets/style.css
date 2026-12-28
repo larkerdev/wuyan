@@ -955,3 +955,69 @@ html[data-theme="night"] .fab-play{color:#131518}
   .mainnav > a,.navdrop-btn{padding:3px 4px}
   .top-right{gap:1px}
 }
+
+/* ===== 打印样式（出小册子用） =====
+   目标：A4 单栏、纸白黑字、去掉导航与浮动控件，块级内容不跨页断裂 */
+@media print{
+  /* 打印一律走浅色，夜读主题也不例外 */
+  html[data-theme]{
+    --bg:#fff;--paper:#fff;--ink:#000;--ink2:#1a1a1a;--muted:#4a4a4a;
+    --line:#a8a8a8;--line2:#c8c8c8;--accent:#7d2a1f;--accent-soft:#f2f2f2;
+    --shadow:none;--shadow-pop:none;
+  }
+  @page{size:A4;margin:18mm 16mm}
+  html,body{background:#fff;color:#000}
+  body{font-size:11pt;line-height:1.65;-webkit-print-color-adjust:economy;print-color-adjust:economy}
+
+  /* 去掉页面底纹（打印不需要氛围色） */
+  body::before{display:none!important}
+
+  /* 全站隐藏：头部、浮动朗读、跳过链接、交互按钮、面包屑导航、搜索、主题入口 */
+  .top,.fab,.skip,.act-row,.detail-tools,.detail-nav,.search,.search-toggle,
+  .themepick,.themepick-menu,.navdrop,.navdrop-menu,.theme-panel,.st-tools,.print-hint,
+  .rail,.rail-item,.pane-all,.st-eye,.entry .more,.print-only-off{display:none!important}
+
+  /* 版心铺满纸面 */
+  .page,.detail-wrap,.wrap,main{max-width:none!important;padding:0!important;margin:0!important}
+
+  /* 页头 / 标题 */
+  .hero,.page-hero,.cat-hero{border:0!important;margin:0 0 10pt!important;padding:0 0 6pt!important}
+  .hero-quote,.page-hero h1,.detail-title{font-size:19pt!important;letter-spacing:.08em!important;margin:0 0 6pt!important}
+  .detail-title{break-after:avoid}
+  h4{break-after:avoid;margin:12pt 0 4pt!important}
+  .eyebrow,.detail-kicker,.detail-where{font-size:9pt;color:#333!important;margin:0 0 4pt!important}
+
+  /* 块内容不许被切成两半 */
+  .blk,.story,.lesson,.todo,.todo li,.entry,.card,.grid>*{break-inside:avoid;page-break-inside:avoid}
+
+  /* 故事块：细边框代替底色 */
+  .story{background:none!important;border:1px solid var(--line)!important;border-radius:0!important;padding:8pt!important}
+  .story::before,.st-label,.blk h4::before{background:none!important;color:#000!important}
+
+  /* 链接：不显示 URL，只留文字 */
+  a{color:#000!important;text-decoration:none!important}
+  a[href]:after{content:""!important}
+
+  /* 列表卡片（全部准则 / 分类页）：紧凑成条目行 */
+  .entry{border-bottom:1px solid var(--line2)!important;padding:6pt 0!important;display:block!important}
+  .entry .more{display:none!important}
+  .entry .idx{float:left;width:20pt;color:#555!important}
+  .tgs .tg{border:0!important;background:none!important;color:#444!important;padding:0 6pt 0 0!important;font-size:8.5pt}
+
+  /* 页脚：只留一行来源小字 */
+  .foot{border-top:1px solid var(--line2)!important;margin-top:14pt!important;padding-top:6pt!important}
+  .foot .fseal{display:none!important}
+  .foot-note{font-size:8.5pt!important;color:#555!important;text-align:left!important}
+
+  /* 打印按钮本身不打印 */
+  .print-btn{display:none!important}
+
+  /* 打印页脚来源（屏幕上隐藏，只在纸上出现） */
+  .print-source{
+    display:block!important;margin:14pt 0 0!important;padding-top:6pt!important;
+    border-top:1px solid var(--line2);font-size:8.5pt;color:#555;letter-spacing:.06em;
+  }
+}
+
+/* 打印专用元素：屏幕上不占版面 */
+.print-source{display:none}
