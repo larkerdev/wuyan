@@ -184,6 +184,20 @@
         panes.forEach(function(p2){ p2.classList.toggle("on", p2.getAttribute("data-pane") === id); });
         d.setAttribute("data-axis", id);
       }
+      /* 键盘：上下/左右在角度之间移动 */
+      btns.forEach(function(x, k){
+        x.addEventListener("keydown", function(ev){
+          var n = null;
+          if(ev.key === "ArrowDown" || ev.key === "ArrowRight") n = btns[(k + 1) % btns.length];
+          else if(ev.key === "ArrowUp" || ev.key === "ArrowLeft") n = btns[(k - 1 + btns.length) % btns.length];
+          else if(ev.key === "Home") n = btns[0];
+          else if(ev.key === "End") n = btns[btns.length - 1];
+          if(!n) return;
+          ev.preventDefault();
+          pick(n.getAttribute("data-rail"));
+          n.focus();
+        });
+      });
       btns.forEach(function(x){
         var id = x.getAttribute("data-rail");
         x.addEventListener("click", function(){ pick(id); });

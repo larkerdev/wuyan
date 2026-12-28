@@ -65,11 +65,22 @@ function head(o) {
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${SITE}/${o.path}">
+<meta property="og:image" content="${SITE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="悟言 · 为人处世 ${ENTRIES.length} 则与故事">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(o.title)}">
+<meta name="twitter:description" content="${esc(o.desc)}">
+<meta name="twitter:image" content="${SITE}/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23a63d2f'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='serif' fill='%23fff8ec'%3E悟%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="dns-prefetch" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body data-root="${root}"${o.bodyAttrs || ""}>
+<a class="skip" href="#main">跳到正文</a>
 `;
 }
 
@@ -214,12 +225,12 @@ function catPage(axisId, g, idx) {
   ).join("");
 
   return head({ title, desc, path: pagePath, root }) + header(root, axisId) + `
-<main class="page">
+<main class="page" id="main">
   <nav class="crumb" aria-label="位置">
     <a href="${root}index.html">悟言</a><span>/</span><a href="${root}${ax.file}">${ax.label}</a><span>/</span><em>${esc(g.name)}</em>
   </nav>
 
-  <header class="cat-hero">
+  <header class="cat-hero page-hero">
     <span class="cat-seal big">${esc(g.seal)}</span>
     <div>
       <p class="eyebrow">${ax.label} · ${ax.name}</p>
@@ -266,12 +277,12 @@ function axisPage(axisId) {
     desc: `${ax.lede} 共 ${ax.src.length} ${ax.one.replace("类", "类").replace("个", "个")}、${ENTRIES.length} 则准则。`,
     path: ax.file, root
   }) + header(root, axisId) + `
-<main class="page">
+<main class="page" id="main">
   <nav class="crumb" aria-label="位置">
     <a href="./index.html">悟言</a><span>/</span><a href="./all.html">全部准则</a><span>/</span><em>${ax.label}</em>
   </nav>
 
-  <header class="axis-hero">
+  <header class="axis-hero page-hero">
     <p class="eyebrow">${ax.label}</p>
     <h1>${ax.name}</h1>
     <p class="lede">${esc(ax.lede)}</p>
@@ -310,8 +321,9 @@ function indexPage() {
     desc: `悟言收 ${ENTRIES.length} 条为人处世的常用准则，可按性质（${CATS.length} 类）、按场景（${SCENES.length} 类）、按人生阶段（${STAGES.length} 段）三种方式翻，每条配一则虚构故事和 2～3 条可执行动作。`,
     path: "index.html", root
   }) + header(root, "") + `
-<main class="page home">
+<main class="page home" id="main">
   <section class="hero">
+    <h1 class="sr-only">悟言 · 为人处世 ${ENTRIES.length} 则与故事</h1>
     <p class="hero-quote">「世事洞明皆学问，人情练达即文章。」<cite>—— 《红楼梦》</cite></p>
     <div class="hero-line"></div>
     <p class="hero-intro">悟言收 ${ENTRIES.length} 条为人处世的常用准则。三条路进：按性质看这是什么道理，按场景看在哪里用得上，按阶段看哪一段最该先学会。每一条只讲一件事——为什么这样做，以及一个故事里这样做与不这样做的差别。</p>
@@ -369,8 +381,8 @@ function allPage() {
   const desc = `悟言全部 ${ENTRIES.length} 则的清单，按性质分七类，可搜索标题、要义、故事与做法。`;
 
   return head({ title, desc, path: "all.html", root, bodyAttrs: ' data-search="inline"' }) + header(root, "home") + `
-<main class="page">
-  <header class="axis-hero tight">
+<main class="page" id="main">
+  <header class="axis-hero tight page-hero">
     <p class="eyebrow">全部准则</p>
     <h1>${ENTRIES.length} 则，按性质排开</h1>
     <p class="lede">按性质分成七类，每类下面按顺序排。想按场景或阶段看，从${AXES.slice(1).map(a => `<a class="inline-link" href="./${a.file}">${a.label}</a>`).join("、")}进。</p>
@@ -460,9 +472,9 @@ function readingPage() {
     desc: "悟言「在读」：记录你在这台设备上标记为在读的准则，存在本机浏览器，换设备即回到空白。",
     path: "reading.html", root
   }) + header(root, "reading") + `
-<main class="page">
+<main class="page" id="main">
   <nav class="crumb" aria-label="位置"><a href="./index.html">悟言</a><span>/</span><em>在读</em></nav>
-  <header class="axis-hero tight">
+  <header class="axis-hero tight page-hero">
     <p class="eyebrow">在读</p>
     <h1>正在读的这几则</h1>
     <p class="lede">这里只放你在这台设备的浏览器里点过「在读」的准则，最近标记的排在最前。读完点一下「读完」就移出。记录只存本机，换浏览器或清缓存，就回到空白的默认状态。</p>
@@ -533,9 +545,9 @@ ${g.nos.map(n => ENTRIES[n - 1]).filter(Boolean).map(e => stRow(e, root, PLAN_BT
     desc: "悟言推荐：一份编排好的读法，按起步、职场、关系、情绪、家里五组排开，可加入本机计划逐条读。",
     path: "recommend.html", root
   }) + header(root, "plan") + `
-<main class="page">
+<main class="page" id="main">
   <nav class="crumb" aria-label="位置"><a href="./index.html">悟言</a><span>/</span><em>推荐</em></nav>
-  <header class="axis-hero tight">
+  <header class="axis-hero tight page-hero">
     <p class="eyebrow">推荐</p>
     <h1>一条线读下去</h1>
     <p class="lede">${ENTRIES.length} 则一次读不完，也不必按顺序读。下面这份是编好的读法：${RECS.length} 组、${RECS.reduce((a, g) => a + g.nos.length, 0)} 则，从听到说到职场再到家里。想跟就点「加入计划」，攒成自己的清单；点「开始读」进详情，同时记成在读。</p>

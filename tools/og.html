@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>悟言 OG 站卡</title>
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{
+    width:1200px;height:630px;overflow:hidden;
+    background:#f7f3ea;color:#2a2723;
+    font-family:"Noto Serif SC","Songti SC",STSong,Georgia,serif;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:74px 84px;position:relative;
+  }
+  body::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(166,61,47,.08), transparent 42%),
+      radial-gradient(circle at 8% 92%, rgba(166,61,47,.06), transparent 40%);
+  }
+  .left{position:relative;z-index:2;max-width:720px}
+  .brand{display:flex;align-items:center;gap:18px;margin-bottom:44px}
+  .seal{
+    width:74px;height:74px;border:2.6px solid #a63d2f;border-radius:16px;color:#a63d2f;
+    display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;line-height:1;
+  }
+  .name{font-size:40px;letter-spacing:.22em;font-weight:600}
+  .sub{font-size:15px;letter-spacing:.22em;color:#766d5b;margin-top:8px;font-family:"Noto Sans SC",system-ui,sans-serif}
+  .quote{font-size:46px;line-height:1.6;letter-spacing:.04em}
+  .cite{font-size:17px;color:#766d5b;margin-top:18px;letter-spacing:.14em}
+  .rule{width:120px;height:2px;background:#a63d2f;margin:30px 0 24px}
+  .meta{display:flex;gap:44px;font-family:"Noto Sans SC",system-ui,sans-serif;font-size:17px;color:#766d5b}
+  .meta b{display:block;font-family:"Noto Serif SC",serif;font-size:34px;color:#a63d2f;font-weight:600;letter-spacing:.04em}
+  .right{position:relative;z-index:2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+  .axes{display:flex;flex-direction:column;gap:12px;font-family:"Noto Sans SC",system-ui,sans-serif;font-size:16px;color:#2a2723;letter-spacing:.16em}
+  .axes i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a63d2f;margin-right:12px;vertical-align:3px}
+  .url{font-family:"Noto Sans SC",system-ui,sans-serif;font-size:15px;color:#766d5b;letter-spacing:.06em;margin-top:26px}
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <div class="seal">悟</div>
+      <div>
+        <div class="name">悟言</div>
+        <div class="sub">为人处世 · 57 则与故事</div>
+      </div>
+    </div>
+    <p class="quote">世事洞明皆学问，<br>人情练达即文章。</p>
+    <p class="cite">—— 《红楼梦》</p>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><b>57</b>则与故事</div>
+      <div><b>7</b>类性质</div>
+      <div><b>7</b>类场景</div>
+      <div><b>5</b>个人生阶段</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="axes">
+      <span><i></i>按性质 · 这是什么道理</span>
+      <span><i></i>按场景 · 在哪里用得上</span>
+      <span><i></i>按年龄 · 哪一段最该先学会</span>
+    </div>
+    <div class="url">larkerdev.github.io/wuyan</div>
+  </div>
+</body>
+</html>
